@@ -1,6 +1,6 @@
 # Rules
 
-- **Git:** work only on `main`; never create branches; never force-push, rebase or reset
+- **Git:** work only on `main`; never create branches; never force-push, rebase or reset; commit message is one short sentence
 - **Never read:** `TASK.md` (with any tool, including grep or search)
 - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`, `.dockerignore` (no edits, deletes, renames or new files)
 - **Database:** contains real user data; tests must never clean it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests may only touch rows they created themselves; never delete rows, not even their own
