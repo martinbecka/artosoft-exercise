@@ -1,0 +1,2701 @@
+ ▐▛███▛█   Claude Code v2.1.350
+▝▜██████▀  Opus 5.5 with medium effort · Claude Pro
+ ▝▝   ▝▝   C:\code\github\artosoft-exercise
+
+
+❯ Clone repository https://github.com/artosoft/qa-interview-async.git into      
+  current directory (.)                                                         
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I cloned https://github.com/artosoft/qa-interview-async.git into
+  C:\code\github\artosoft-exercise. The folder was empty, so the repository's
+  files sit directly in it, with no extra subfolder.
+
+  The repository has a Node/TypeScript project with Playwright tests
+  (package.json, playwright.config.ts, tests/), Docker setup (Dockerfile,
+  docker-compose.yml), and services/ and db/ folders. README.md, SPEC.md and
+  TASK.md probably describe the exercise.
+
+✻ Churned for 5s · done středa 22:26
+
+❯ Remove current remote url in .git and replace it with                         
+  https://github.com/martinbecka/artosoft-exercise.git                          
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The origin remote now points to
+  https://github.com/martinbecka/artosoft-exercise.git for both fetch and push.
+  The old artosoft URL is no longer configured.
+
+  Nothing has been pushed yet.
+
+✻ Cooked for 3s · done středa 22:27
+
+❯ Create empty CLAUDE.md                                                        
+
+● Write(CLAUDE.md)
+  ⎿  Wrote 0 lines to CLAUDE.md
+      1 (No content)
+
+● I created an empty CLAUDE.md in the repository root. It isn't committed yet.
+
+✻ Cooked for 2s · done středa 22:28
+
+❯ Prepare commit with message Initial commit with empty CLAUDE.md               
+
+  Committed e27f5f8 (ctrl+o to expand)
+
+● I committed CLAUDE.md on main as e27f5f8 with the message "Initial commit with
+  empty CLAUDE.md". I added a Co-Authored-By: Claude line at the end of the
+  message. It's the only change in the commit, and nothing has been pushed.
+
+  The commit sits on top of the history cloned from artosoft. Git shows main as
+  1 commit ahead of origin/main, but that comparison is with the copy fetched
+  from artosoft. Nothing has been fetched from your new remote yet. If
+  martinbecka/artosoft-exercise already has commits of its own, the first push
+  may be rejected.
+
+✻ Churned for 8s · done středa 22:32
+
+❯ Add rule to CLAUDE.md: Never commit without approval                          
+
+● Write(CLAUDE.md)
+  ⎿  Wrote 3 lines to CLAUDE.md
+      1 # Rules
+      2 
+      3 - Never commit without approval.
+
+● I added the rule to CLAUDE.md under a "Rules" heading. In line with it, the
+  change isn't committed.
+
+  You asked me to "prepare" the last commit, and I made it rather than staging
+  it and checking with you first. If you only wanted it staged, I can undo the
+  commit and keep CLAUDE.md in the working tree.
+
+  Should I undo commit e27f5f8 and leave CLAUDE.md uncommitted?
+
+✻ Worked for 4s · done středa 22:34
+
+❯ Also add rules: always commit directly into main and never create new         
+  branches                                                                      
+
+● Update(CLAUDE.md)
+  ⎿  Added 2 lines
+      1  # Rules
+      2  
+      3  - Never commit without approval.
+      4 +- Always commit directly into `main`.                           
+      5 +- Never create new branches.                                    
+
+● I added both rules to CLAUDE.md: always commit directly into main, and never
+  create new branches. Following the approval rule, the change isn't committed.
+  Let me know when you want it committed.
+
+✻ Brewed for 3s · done středa 22:35
+
+❯ We will be adding more rules soon, what would be prefered simple format?      
+
+● I'd keep plain Markdown: a few ## headings for topics, with one short bullet
+  per rule underneath. Claude Code reads CLAUDE.md as ordinary text, so it needs
+  no special syntax.
+
+  # CLAUDE.md
+
+  ## Git
+  - Never commit without approval.
+  - Always commit directly into `main`.
+  - Never create new branches.
+
+  ## Testing
+  - Run `npm test` before proposing a commit.
+
+  ## Code style
+  - ...
+
+  Tips for writing the rules:
+  - One rule per bullet, phrased as a short command ("Never…", "Always…",
+    "Use…").
+  - Add a reason when it isn't obvious, e.g. "Never edit db/ migrations, they
+    are applied in CI." A reason helps Claude handle edge cases the rule doesn't
+    spell out.
+  - Use backticks for file paths, commands and branch names.
+  - Keep it short. If one topic grows long, move its rules to a separate file
+    such as docs/testing.md and link to it from CLAUDE.md.
+
+  Your current three rules would fit under a ## Git heading.
+
+✻ Churned for 4s · done středa 22:35
+
+❯ Is format like: - Git: rule1; rule2... still valid?                           
+
+● Yes, it's valid. CLAUDE.md is just text, so Claude will understand - Git: 
+  rule1; rule2; ... fine.
+
+  It does have some downsides compared with one rule per bullet:
+  - Hard to read at a glance. Long lines of rules separated by semicolons are
+    easy to skim past, so one rule is more likely to be missed among the others.
+  - Messier diffs. Changing one rule changes the whole line, so it's harder to
+    see what changed in git.
+  - Little room for reasons. Adding a short "because…" to one rule makes the
+    line very long.
+
+  It works well while each topic has only two or three short rules. Once a topic
+  grows, switching it to a heading with bullets is easy, and you can mix both
+  styles in the same file.
+
+✻ Churned for 3s · done středa 22:38
+
+❯ We will try to make rules very simple, so start with it                       
+
+● Write(CLAUDE.md)
+  ⎿  Added 1 line, removed 3 lines
+      1  # Rules
+      2  
+      3 -- Never commit without approval.                                
+      4 -- Always commit directly into `main`.                           
+      5 -- Never create new branches.                                    
+      3 +- Git: never commit without approval; always commit directly int
+        +o `main`; never create new branches.                            
+
+● I changed CLAUDE.md to the compact format, with the three Git rules on one
+  line:
+
+  # Rules
+
+  - Git: never commit without approval; always commit directly into `main`;
+  never create new branches.
+
+  New topics can go on their own lines the same way, like - Testing: ....
+  Following the approval rule, the change isn't committed.
+
+✻ Crunched for 3s · done středa 22:39
+❯ Ok, next rule: never read ./TASK.md                                           
+
+● Update(CLAUDE.md)
+  ⎿  Rejected update to CLAUDE.md
+
+❯ No, add it in the way i proposed                                              
+
+● Answered Claude's questions:
+  ⎿  · How should the new rule be written in CLAUDE.md? (My rejected attempt was
+     the line: - Files: never read `./TASK.md`.) → - **Never read:** `TASK.md`
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line
+      1  # Rules
+      2  
+      3  - Git: never commit without approval; always commit directly int
+         o `main`; never create new branches.
+      4 +- **Never read:** `TASK.md`                                     
+
+● I added the rule exactly as you wrote it. CLAUDE.md now reads:
+
+  # Rules
+
+  - Git: never commit without approval; always commit directly into `main`;
+  never create new branches.
+  - **Never read:** `TASK.md`
+
+  I haven't opened TASK.md at any point. Following the approval rule, the change
+  isn't committed.
+
+  The Git line doesn't use bold, unlike the new one. I can change it to - 
+  **Git:** ... so the two lines match.
+
+✻ Worked for 9s · done středa 22:41
+
+❯ yes, do so from now onwards                                                   
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      1  # Rules
+      2  
+      3 -- Git: never commit without approval; always commit directly int
+        -o `main`; never create new branches.                            
+      3 +- **Git:** never commit without approval; always commit directly
+        + into `main`; never create new branches.                        
+      4  - **Never read:** `TASK.md`
+
+● I made the Git topic bold to match. From now on, each new rule will go in
+  CLAUDE.md as - **Topic:** rule. CLAUDE.md now reads:
+
+  # Rules
+
+  - **Git:** never commit without approval; always commit directly into `main`;
+  never create new branches.
+  - **Never read:** `TASK.md`
+
+  Following the approval rule, the change isn't committed.
+
+✻ Cogitated for 5s · done středa 22:42
+
+❯ next rule, never modify db/, services/, dockerfiles                           
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line
+      2  
+      3  - **Git:** never commit without approval; always commit directly
+          into `main`; never create new branches.
+      4  - **Never read:** `TASK.md`
+      5 +- **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+        +mpose.yml`                                                      
+
+● I added the rule in the same format:
+
+  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`
+
+  For "dockerfiles" I listed the two Docker files at the repository root,
+  Dockerfile and docker-compose.yml. There is also a .dockerignore, which I left
+  out; I can add it to the list. Following the approval rule, the change isn't
+  committed.
+
+✻ Worked for 5s · done středa 22:43
+
+❯ add also last file                                                            
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      2  
+      3  - **Git:** never commit without approval; always commit directly
+          into `main`; never create new branches.
+      4  - **Never read:** `TASK.md`
+      5 -- **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+        -mpose.yml`                                                      
+      5 +- **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+        +mpose.yml`, `.dockerignore`                                     
+
+● I added .dockerignore to the list. The rule now reads:
+
+  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`,
+  `.dockerignore`
+
+  Following the approval rule, the change isn't committed.
+
+✻ Baked for 3s · done středa 22:43
+
+❯ i want a rule like "ask first" before changing dependencies in package.json,  
+  running npm install / uninstall / update                                      
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line
+      3  - **Git:** never commit without approval; always commit directly
+          into `main`; never create new branches.
+      4  - **Never read:** `TASK.md`
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore`
+      6 +- **Ask first:** changing dependencies in `package.json`; runnin
+        +g `npm install`, `npm uninstall`, `npm update`                  
+
+● I added the rule. CLAUDE.md now reads:
+
+  # Rules
+
+  - **Git:** never commit without approval; always commit directly into `main`;
+  never create new branches.
+  - **Never read:** `TASK.md`
+  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`,
+  `.dockerignore`
+  - **Ask first:** changing dependencies in `package.json`; running `npm
+  install`, `npm uninstall`, `npm update`
+
+  package-lock.json isn't covered by name, but the commands you listed are what
+  normally change it. I can add it to the "Ask first" line if you want direct
+  edits to it to need approval too. Following the approval rule, the change
+  isn't committed.
+
+✻ Worked for 5s · done středa 22:45
+
+❯ also add to same rule asking before any git commit and delete it from git     
+  rules                                                                         
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      1  # Rules
+      2  
+      3 -- **Git:** never commit without approval; always commit directly
+        - into `main`; never create new branches.                        
+      3 +- **Git:** always commit directly into `main`; never create new 
+        +branches.                                                       
+      4  - **Never read:** `TASK.md`
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore`
+      6  - **Ask first:** changing dependencies in `package.json`; runnin
+         g `npm install`, `npm uninstall`, `npm update`
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      3  - **Git:** always commit directly into `main`; never create new 
+         branches.
+      4  - **Never read:** `TASK.md`
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore`
+      6 -- **Ask first:** changing dependencies in `package.json`; runnin
+        -g `npm install`, `npm uninstall`, `npm update`                  
+      6 +- **Ask first:** changing dependencies in `package.json`; runnin
+        +g `npm install`, `npm uninstall`, `npm update`; any `git commit`
+
+● I moved the commit rule from the Git line to the "Ask first" line. CLAUDE.md
+  now reads:
+
+  # Rules
+
+  - **Git:** always commit directly into `main`; never create new branches.
+  - **Never read:** `TASK.md`
+  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`,
+  `.dockerignore`
+  - **Ask first:** changing dependencies in `package.json`; running `npm
+  install`, `npm uninstall`, `npm update`; any `git commit`
+
+  Following the rule, the change isn't committed.
+
+✻ Brewed for 4s · done středa 22:46
+
+❯ run sub agent and ask for rating of this basic rules, report findings in      
+  simple way                                                                    
+
+● Agent(Rate CLAUDE.md rules)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● I started a subagent to rate the rules. I told it not to read TASK.md and not
+  to change any files or run commands that change anything. I'll give you a
+  short summary of its findings when it finishes.
+
+✻ Churned for 8s · done středa 22:47
+
+● Agent "Rate CLAUDE.md rules" finished · 13s
+
+● The subagent rated the rules 6/10: they're clear and short, but have one
+  conflict and a few gaps.
+
+  Main findings:
+  1. Conflict: the Git line says "always commit directly into main", which reads
+     like an instruction to commit, while "Ask first" says to ask before any
+     commit. Rewording the Git line to "work only on main" fixes it.
+  2. git push isn't covered. Pushing is the riskiest action here, and
+     force-push, rebase and reset aren't covered either.
+  3. package-lock.json isn't protected. Commands like npm ci or npx playwright 
+     install can change it or install things without asking.
+  4. "Never modify" is unclear about whether deleting, renaming or adding files
+     in those folders counts.
+  5. "Never read" could be stricter by also ruling out reading TASK.md
+     indirectly, for example through a search.
+
+  Its suggested version, in your format:
+  # Rules
+
+  - **Git:** work only on `main`; never create branches; never push, force-push,
+  rebase or reset
+  - **Never read:** `TASK.md` (with any tool, including grep or search)
+  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`,
+  `.dockerignore` (no edits, deletes, renames or new files)
+  - **Ask first:** any `git commit`; changing `package.json` or
+  `package-lock.json`; running `npm install`, `npm ci`, `npm uninstall`, `npm
+  update`, `npx playwright install`
+
+  The subagent also warned that the folder might not be a git repository. You
+  can ignore that: the session details were recorded before we cloned, and git
+  has been working normally since.
+
+  I'd take its fixes for points 1 and 2 at least. "Never push" is your call,
+  though, because it would also stop me from pushing to your remote when you
+  ask.
+
+  I haven't changed CLAUDE.md. Should I replace it with the suggested version,
+  or only apply some of the fixes?
+
+✻ Cogitated for 27s · done středa 22:47
+
+❯ seems valid, do the update                                                    
+
+● Write(CLAUDE.md)
+  ⎿  Added 4 lines, removed 4 lines
+      1  # Rules
+      2  
+      3 -- **Git:** always commit directly into `main`; never create new 
+        -branches.                                                       
+      4 -- **Never read:** `TASK.md`                                     
+      5 -- **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+        -mpose.yml`, `.dockerignore`                                     
+      6 -- **Ask first:** changing dependencies in `package.json`; runnin
+        -g `npm install`, `npm uninstall`, `npm update`; any `git commit`
+      3 +- **Git:** work only on `main`; never create branches; never pus
+        +h, force-push, rebase or reset                                  
+      4 +- **Never read:** `TASK.md` (with any tool, including grep or se
+        +arch)                                                           
+      5 +- **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+        +mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+        +iles)                                                           
+      6 +- **Ask first:** any `git commit`; changing `package.json` or `p
+        +ackage-lock.json`; running `npm install`, `npm ci`, `npm uninsta
+        +ll`, `npm update`, `npx playwright install`                     
+
+● I replaced CLAUDE.md with the suggested version. It now reads:
+
+  # Rules
+
+  - **Git:** work only on `main`; never create branches; never push, force-push,
+  rebase or reset
+  - **Never read:** `TASK.md` (with any tool, including grep or search)
+  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`,
+  `.dockerignore` (no edits, deletes, renames or new files)
+  - **Ask first:** any `git commit`; changing `package.json` or
+  `package-lock.json`; running `npm install`, `npm ci`, `npm uninstall`, `npm
+  update`, `npx playwright install`
+
+  Because of "never push", I won't push to your remote, even if asked, until
+  that rule changes. You'll need to push yourself.
+
+  The change isn't committed yet. Should I commit the updated CLAUDE.md to main?
+
+✻ Cogitated for 5s · done středa 22:49
+
+❯ also add rule to ask first before updating CLAUDE.md                          
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      3  - **Git:** work only on `main`; never create branches; never pus
+         h, force-push, rebase or reset
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6 -- **Ask first:** any `git commit`; changing `package.json` or `p
+        -ackage-lock.json`; running `npm install`, `npm ci`, `npm uninsta
+        -ll`, `npm update`, `npx playwright install`                     
+      6 +- **Ask first:** any `git commit`; updating `CLAUDE.md`; changin
+        +g `package.json` or `package-lock.json`; running `npm install`, 
+        +`npm ci`, `npm uninstall`, `npm update`, `npx playwright install
+        +`                                                               
+
+● I added it to the "Ask first" line, which now reads:
+
+  - **Ask first:** any `git commit`; updating `CLAUDE.md`; changing
+  `package.json` or `package-lock.json`; running `npm install`, `npm ci`, `npm
+  uninstall`, `npm update`, `npx playwright install`
+
+  From now on I'll check with you before changing CLAUDE.md, unless you've
+  directly asked for the change, as you did here.
+
+  The rule changes aren't committed yet. Should I commit the updated CLAUDE.md
+  to main?
+
+✻ Churned for 4s · done středa 22:50
+
+❯ Prepare a simple commit message first                                         
+
+● Here's a proposed commit message:
+
+  Add basic rules to CLAUDE.md
+
+  The commit would only change CLAUDE.md, and like the last one it would end
+  with a Co-Authored-By: Claude line.
+
+  Should I commit CLAUDE.md to main with this message?
+
+✻ Crunched for 1s · done středa 22:50
+
+❯ Ok, do it                                                                     
+
+  Committed ab098d2 (ctrl+o to expand)
+
+● I committed the rules to main as ab098d2 "Add basic rules to CLAUDE.md".
+  CLAUDE.md is the only change, and the working tree is clean. main now has 2
+  commits that aren't on the remote. The "never push" rule means I can't push
+  them, so you'll need to push yourself.
+
+  Git printed a harmless warning: CLAUDE.md uses Unix line endings (LF), and
+  your Git settings will switch them to Windows endings (CRLF) the next time Git
+  writes the file. It doesn't affect the content.
+
+✻ Cooked for 4s · done středa 22:51
+
+❯ Do first push to remote                                                       
+
+● I haven't pushed. CLAUDE.md says "never push", and I told you earlier that I
+  wouldn't push even if asked while that rule stands. Since you wrote the rule,
+  it's your call how to handle this:
+
+  1. One-time exception: I push now and leave the rule as it is. The first push
+     would be git push -u origin main to
+     https://github.com/martinbecka/artosoft-exercise.git.
+  2. Change the rule: for example, move "push" to the "Ask first" line so I can
+     push after you approve. That edits CLAUDE.md, so it also needs your OK.
+  3. Push it yourself: type ! git push -u origin main in the prompt.
+
+  If the GitHub repository already has commits (for example a README created
+  with it), the push will be rejected and I'll stop and tell you. I won't
+  force-push.
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git
+  once, as an exception to the "never push" rule?
+
+✻ Churned for 5s · done středa 22:51
+
+❯ Ok, my bad, swap never push to ask first                                      
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      1  # Rules
+      2  
+      3 -- **Git:** work only on `main`; never create branches; never pus
+        -h, force-push, rebase or reset                                  
+      3 +- **Git:** work only on `main`; never create branches; never for
+        +ce-push, rebase or reset                                        
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6  - **Ask first:** any `git commit`; updating `CLAUDE.md`; changin
+         g `package.json` or `package-lock.json`; running `npm install`, 
+         `npm ci`, `npm uninstall`, `npm update`, `npx playwright install
+         `
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      3  - **Git:** work only on `main`; never create branches; never for
+         ce-push, rebase or reset
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6 -- **Ask first:** any `git commit`; updating `CLAUDE.md`; changin
+        -g `package.json` or `package-lock.json`; running `npm install`, 
+        -`npm ci`, `npm uninstall`, `npm update`, `npx playwright install
+        -`                                                               
+      6 +- **Ask first:** any `git commit` or `git push`; updating `CLAUD
+        +E.md`; changing `package.json` or `package-lock.json`; running `
+        +npm install`, `npm ci`, `npm uninstall`, `npm update`, `npx play
+        +wright install`                                                 
+
+● I moved push from "never" to "ask first". The two changed lines now read:
+
+  - **Git:** work only on `main`; never create branches; never force-push,
+  rebase or reset
+  - **Ask first:** any `git commit` or `git push`; updating `CLAUDE.md`; ...
+
+  Force-push is still never allowed. This change isn't committed yet, so pushing
+  now would send only the 2 existing commits. To include it, I'd first commit
+  CLAUDE.md to main as "Allow push after approval in CLAUDE.md" and then push to
+  origin.
+
+  Should I make that commit and then push main to
+  https://github.com/martinbecka/artosoft-exercise.git?
+
+✻ Cooked for 5s · done středa 22:52
+
+❯ Do the commit first                                                           
+
+  Committed 41d7160 (ctrl+o to expand)
+
+● I committed the change to main as 41d7160 "Allow push after approval in
+  CLAUDE.md". The working tree is clean, and main now has 3 commits that aren't
+  on the remote. Git showed the same harmless warning about line endings.
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git
+  now?
+
+✻ Cogitated for 4s · done středa 22:53
+
+❯ Push to main                                                                  
+
+  Pushed to main (ctrl+o to expand)
+
+● I pushed main to https://github.com/martinbecka/artosoft-exercise.git. The
+  remote was empty, so the push created main there, and local main now tracks it
+  and is up to date with no unpushed commits.
+
+  The push also included the history cloned from artosoft, so your GitHub
+  repository shows their original commits followed by your 3 CLAUDE.md commits.
+
+✻ Worked for 6s · done středa 22:53
+❯ Ok, now i want to create few rules for tests and database, can you propose    
+  something first?                                                              
+
+  Searched for 1 pattern, read 1 file (ctrl+o to expand)
+
+● Here's what I'd propose, in your format. I based it on package.json,
+  playwright.config.ts, docker-compose.yml, README.md and the example test. I
+  didn't open TASK.md.
+
+  - **Tests:** put tests in `tests/` and helpers in `tests/support/`; use
+  addresses and secrets from `tests/support/env.ts`, never hardcode them
+  - **Test data:** every test creates its own data with unique ids (e.g.
+  `randomUUID()`); never depend on demo data or other tests
+  - **Async:** wait with `expect.poll` or `expect().toPass()` and a timeout;
+  never use fixed sleeps
+  - **Test runs:** run `npm run type-check` and `npm test` before asking to
+  commit; never raise `retries` or the timeout to make a test pass
+  - **Database:** only `SELECT` from tests, to check results; create data
+  through the services' APIs, never by inserting into tables
+  - **Never in database:** change the schema, or `DELETE`, `TRUNCATE` or
+  `UPDATE` rows
+  - **Ask first:** running `npm run down`, which deletes all data
+
+  Why these:
+  - Isolated data: tests run in parallel (fullyParallel, 4 workers), so shared
+    or demo data would make results flaky.
+  - Polling, not sleeps: orders reach production asynchronously through a queue,
+    with random delays of 0.3–4 s. Fixed sleeps would be slow and flaky, and
+    polling waits only as long as needed.
+  - No retries: retries: 0 is set on purpose. Retrying would hide flaky tests
+    instead of fixing them.
+  - Read-only database: the tests should check what the system does by itself,
+    and writing to tables would bypass the services' logic. db/ is already
+    protected by the "Never modify" rule.
+  - npm run down: it wipes all data, which you might not want in the middle of a
+    session.
+
+  Some of these depend on what you prefer. For example, you may want tests to
+  set up some data directly in the database, or allow cleanup with DELETE. The
+  last line could also go into the existing "Ask first" rule instead of a new
+  line.
+
+  If you're happy with them, should I add these rules to CLAUDE.md as they are?
+
+✻ Crunched for 16s · done středa 22:56
+
+❯ lets start with tests must never clean in any way database (contains real     
+  user data), only touch rows that test itself created                          
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line
+      3  - **Git:** work only on `main`; never create branches; never for
+         ce-push, rebase or reset
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6 +- **Database:** contains real user data; tests must never clean 
+        +it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests 
+        +may only touch rows they created themselves                     
+      7  - **Ask first:** any `git commit` or `git push`; updating `CLAUD
+         E.md`; changing `package.json` or `package-lock.json`; running `
+         npm install`, `npm ci`, `npm uninstall`, `npm update`, `npx play
+         wright install`
+
+● I added the database rule above the "Ask first" line:
+
+  - **Database:** contains real user data; tests must never clean it in any way
+  (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests may only touch rows they
+  created themselves
+
+  As written, tests can still update or delete rows they created themselves, for
+  example to clean up after themselves. If you want tests never to delete rows
+  at all, even their own, I can say so explicitly.
+
+  The rule covers tests only. npm run down wipes the whole database, including
+  the real user data, and nothing in CLAUDE.md stops me from running it. I'd
+  suggest adding it to the "Ask first" line, or to "never" given the real data.
+
+  The change isn't committed yet.
+
+✻ Churned for 7s · done středa 22:58
+
+❯ add also that delete rows is not allow and ask first before npm run down      
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      3  - **Git:** work only on `main`; never create branches; never for
+         ce-push, rebase or reset
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6 -- **Database:** contains real user data; tests must never clean 
+        -it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests 
+        -may only touch rows they created themselves                     
+      6 +- **Database:** contains real user data; tests must never clean 
+        +it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests 
+        +may only touch rows they created themselves; never delete rows, 
+        +not even their own                                              
+      7  - **Ask first:** any `git commit` or `git push`; updating `CLAUD
+         E.md`; changing `package.json` or `package-lock.json`; running `
+         npm install`, `npm ci`, `npm uninstall`, `npm update`, `npx play
+         wright install`
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6  - **Database:** contains real user data; tests must never clean 
+         it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests 
+         may only touch rows they created themselves; never delete rows, 
+         not even their own
+      7 -- **Ask first:** any `git commit` or `git push`; updating `CLAUD
+        -E.md`; changing `package.json` or `package-lock.json`; running `
+        -npm install`, `npm ci`, `npm uninstall`, `npm update`, `npx play
+        -wright install`                                                 
+      7 +- **Ask first:** any `git commit` or `git push`; updating `CLAUD
+        +E.md`; running `npm run down`; changing `package.json` or `packa
+        +ge-lock.json`; running `npm install`, `npm ci`, `npm uninstall`,
+        + `npm update`, `npx playwright install`                         
+
+● I added both. CLAUDE.md now reads:
+
+  # Rules
+
+  - **Git:** work only on `main`; never create branches; never force-push,
+  rebase or reset
+  - **Never read:** `TASK.md` (with any tool, including grep or search)
+  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-compose.yml`,
+  `.dockerignore` (no edits, deletes, renames or new files)
+  - **Database:** contains real user data; tests must never clean it in any way
+  (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests may only touch rows they
+  created themselves; never delete rows, not even their own
+  - **Ask first:** any `git commit` or `git push`; updating `CLAUDE.md`; running
+  `npm run down`; changing `package.json` or `package-lock.json`; running `npm
+  install`, `npm ci`, `npm uninstall`, `npm update`, `npx playwright install`
+
+  The change isn't committed yet.
+
+✻ Sautéed for 5s · done středa 23:00
+
+❯ next rules are going to be related to tests. we will be writing system and    
+  integration tests based upon the specification (SPEC.md). never derive test   
+  procedures from source code. keeping tests independant is required so they    
+  can run in parallel                                                           
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6  - **Database:** contains real user data; tests must never clean 
+         it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests 
+         may only touch rows they created themselves; never delete rows, 
+         not even their own
+      7 +- **Tests:** write system and integration tests based on `SPEC.m
+        +d`; never derive test steps or expected results from source code
+        +; keep every test independent so all can run in parallel        
+      8  - **Ask first:** any `git commit` or `git push`; updating `CLAUD
+         E.md`; running `npm run down`; changing `package.json` or `packa
+         ge-lock.json`; running `npm install`, `npm ci`, `npm uninstall`,
+          `npm update`, `npx playwright install`
+
+● I added a Tests line above "Ask first":
+
+  - **Tests:** write system and integration tests based on `SPEC.md`; never
+  derive test steps or expected results from source code; keep every test
+  independent so all can run in parallel
+
+  As written, the rule still lets me read source code, for example to debug a
+  failing test, as long as the tests themselves come from SPEC.md. If you'd
+  rather I not read services/ at all while writing tests, I can make the rule
+  stricter.
+
+  The change isn't committed yet.
+
+✻ Churned for 6s · done středa 23:03
+
+❯ and also that each test creates its own test data (never rely on existing     
+  data)                                                                         
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6  - **Database:** contains real user data; tests must never clean 
+         it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests 
+         may only touch rows they created themselves; never delete rows, 
+         not even their own
+      7 -- **Tests:** write system and integration tests based on `SPEC.m
+        -d`; never derive test steps or expected results from source code
+        -; keep every test independent so all can run in parallel        
+      7 +- **Tests:** write system and integration tests based on `SPEC.m
+        +d`; never derive test steps or expected results from source code
+        +; keep every test independent so all can run in parallel; each t
+        +est creates its own test data and never relies on existing data 
+      8  - **Ask first:** any `git commit` or `git push`; updating `CLAUD
+         E.md`; running `npm run down`; changing `package.json` or `packa
+         ge-lock.json`; running `npm install`, `npm ci`, `npm uninstall`,
+          `npm update`, `npx playwright install`
+
+● I added it to the end of the Tests line, which now reads:
+
+  - **Tests:** write system and integration tests based on `SPEC.md`; never
+  derive test steps or expected results from source code; keep every test
+  independent so all can run in parallel; each test creates its own test data
+  and never relies on existing data
+
+  The change isn't committed yet.
+
+✻ Worked for 3s · done středa 23:04
+
+❯ Prepare commit message                                                        
+
+● Here's a proposed commit message:
+
+  Add database and test rules to CLAUDE.md
+
+  The commit would only change CLAUDE.md, adding the Database and Tests rules
+  and npm run down in "Ask first". Like the earlier commits, it would end with a
+  Co-Authored-By: Claude line.
+
+  Should I commit CLAUDE.md to main with this message?
+
+✻ Sautéed for 1s · done středa 23:04
+
+❯ Ok, commit and push to main                                                   
+
+  Committed 4cccf4b, pushed to main (ctrl+o to expand)
+
+● I committed the database and test rules to main as 4cccf4b "Add database and
+  test rules to CLAUDE.md" and pushed it to
+  https://github.com/martinbecka/artosoft-exercise.git. Local main and the
+  remote are in sync, and nothing is left to commit.
+
+✻ Cogitated for 6s · done středa 23:04
+
+❯ Ok, now i want to analyze SPEC.md and decide about further plans. Check the   
+  file and give me a summary (dont write a long novel)                          
+
+  Read 1 file (ctrl+o to expand)
+
+● What the system does: confirming an order in the orders service puts an event
+  in a queue table. A dispatcher sends it to the production service, which
+  creates one production order per order line, asynchronously.
+
+  Rules to test:
+  1. A confirmed order gets one production order per line, with the same product
+     and quantity.
+  2. Draft orders never reach production.
+  3. Cancelling a confirmed order cancels all its production orders.
+  4. Rules 1 and 3 complete within 15 seconds.
+  5. Duplicate messages (same requestId) change nothing.
+  6. Messages can arrive out of order.
+
+  APIs:
+  - Orders: create (draft), get, confirm, cancel, with errors 400 for invalid
+    input, 404 for unknown orders, 409 for wrong state, and 422 for an unknown
+    customer or an unknown or inactive product.
+  - Production: GET /production-orders?orderId= shows results. POST 
+    /internal/events sends a message directly and needs a secret header, which
+    is handy for testing duplicates and ordering.
+
+  Useful for checking:
+  - change_event is the queue. sent means production received the message, not
+    that planning is finished.
+  - received_message gets a row for every message, duplicates included, and
+    processed_at marks when processing finished. This is the best signal for
+    "done".
+  - Failed sends are retried for about 30 seconds and then marked expired.
+
+  Constraints:
+  - Customers and products have no API, so tests must insert them directly into
+    the database. That fits your rules, since inserting isn't deleting.
+  - Orders must be created and changed only through the API.
+  - The database is shared and has demo data, so tests must not touch data they
+    didn't create.
+
+  Possible test areas: API validation and status codes, the happy path from
+  confirm to production, draft and cancel flows, the 15-second timing, duplicate
+  messages, and out-of-order messages (for example a cancel processed before a
+  confirm).
+
+✻ Worked for 8s · done středa 23:06
+
+❯ I dont understand the production post endpoint. what does the direct message  
+  do?                                                                           
+
+● POST /internal/events is the endpoint the dispatcher calls. Calling it
+  directly means a test pretends to be the dispatcher.
+
+  What the message says: it doesn't say what changed. It only says "these orders
+  changed, go look":
+
+  { "requestId": "some-unique-id", "items": [{ "id": "<order id>" }] }
+
+  Production answers 202 ("received") right away. Then it reads the current
+  state of each order from the orders service and plans from that. Going by the
+  spec, a confirmed order should get production orders and a cancelled one
+  should have its production orders cancelled. The spec doesn't spell out the
+  cancelled case for this endpoint, so that part is my inference.
+
+  Why send one directly in tests: the normal flow gives you no control over
+  messages, but a direct call does:
+  - Duplicates (rule 5): send the same requestId twice. The second send must
+    change nothing, and received_message should show both rows.
+  - Out-of-order or late messages (rule 6): for example, resend an old message
+    after the order was cancelled. Production should still end up matching the
+    order's current state.
+  - Messages for drafts (rule 2): send a message for a draft order. Production
+    must not create production orders for it.
+
+  It needs the header x-internal-secret: local-secret. That value is already in
+  tests/support/env.ts as INTERNAL_SECRET.
+
+✻ Cogitated for 7s · done středa 23:09
+❯ understood, before we move any further i want to vizualize using mermaid the  
+  db schames as er diagram. create directory ./tmp and put it there             
+
+  Read 1 file (ctrl+o to expand)
+
+● Write(tmp\db-schema.md)
+  ⎿  Wrote 85 lines to tmp\db-schema.md
+       1 # Database schema
+       2 
+       3 Built from `db/01-orders.sql` and `db/02-production.sql`.
+       4 
+       5 - Solid lines are real foreign keys (within `orders_db`).
+       6 - Dotted lines are logical links with no foreign key, mostly acr
+         oss the two databases.
+       7 
+       8 ```mermaid
+       9 erDiagram
+     … +76 lines (ctrl+o to expand)
+
+● I created tmp/db-schema.md with a Mermaid ER diagram of both databases, built
+  from db/01-orders.sql and db/02-production.sql. I haven't rendered it to
+  check, but it opens as a diagram in GitHub, VS Code (with a Mermaid extension)
+  or https://mermaid.live.
+
+  - orders_db: customer, product_category, product, customer_order,
+    customer_order_item and the queue table change_event. Solid lines show its
+    real foreign keys.
+  - production_db: received_message and production_order. They have no foreign
+    keys, so dotted lines show how they link logically to the orders tables. One
+    link joins change_event.message_id to received_message.request_id, which is
+    the requestId of a message.
+  - Columns carry their types, the enum values and short notes (for example
+    processed_at "set when finished").
+
+  Two things from the schema matter for tests:
+  - Duplicates are allowed: request_id in received_message isn't unique, so
+    duplicate messages get their own rows, as the spec says.
+  - Order numbers are global: customer_order.number comes from one shared
+    sequence, so tests can't predict the number an order will get.
+
+  tmp/ isn't in .gitignore, so it would be included in a commit. I can add it to
+  .gitignore if it's only for scratch work. Nothing is committed yet.
+
+✻ Cogitated for 18s · done středa 23:11
+
+❯ ok, can you also vizualize current workflow from spec.md into mermaid         
+  diagram?                                                                      
+
+● Write(tmp\workflow.md)
+  ⎿  Wrote 59 lines to tmp\workflow.md
+       1 # Workflow from SPEC.md
+       2 
+       3 ## Confirm or cancel an order
+       4 
+       5 ```mermaid
+       6 sequenceDiagram
+       7     autonumber
+       8     actor Client as Client / test
+       9     participant O as orders service
+      10     participant ODB as orders_db
+     … +49 lines (ctrl+o to expand)
+
+● I created tmp/workflow.md with two Mermaid diagrams, based only on SPEC.md. As
+  before, I haven't rendered them to check.
+
+  1. Sequence diagram, confirm or cancel:
+     - The client calls orders, which saves the change and a change_event row in
+       one transaction.
+     - The dispatcher sends { requestId, items } to production and retries for
+       about 30 seconds before marking the event expired.
+     - Production answers 202 first and plans afterwards. It reads the current
+       order, then creates or cancels production orders, or does nothing for a
+       repeated requestId, and finally sets processed_at.
+     - The client polls GET /production-orders until the result shows up, within
+       15 seconds.
+  2. State diagram, order status: draft → confirmed → cancelled, with the 409
+     cases.
+
+  SPEC.md leaves some gaps that came up while drawing:
+  - Cancelling a draft: nothing says it's forbidden, so it's probably allowed. I
+    marked it with ? in the diagram, because the spec doesn't say whether a
+    cancelled draft ever triggers a message to production.
+  - Which changes produce messages: the spec only shows confirm going through
+    the queue. Cancel needs production to react (rule 3), so I assumed it does
+    too.
+  - What "nothing changes" means for duplicates: a repeated message still gets
+    its own received_message row. So "must not change anything" must refer to
+    production orders, not to that table.
+
+  These gaps are good candidates for questions to the spec owner, or for
+  exploratory tests.
+
+✻ Worked for 14s · done středa 23:12
+
+※ recap: We're preparing spec-based tests for the orders and production exercise, and I've just drawn the database schema and the workflow as diagrams in tmp/. Next, look over the diagrams and choose which test areas to plan first. (turn off recaps in /config)
+
+❯ For canceling, i would infere it fro mrule 2. a draft order is nenver sent to 
+  production and rule 3. cancelling confirmed also cancles its production - so  
+  canceling draft may be expected behavior. also, we can test it later and see  
+  the response                                                                  
+
+● Update(tmp\workflow.md)
+  ⎿  Rejected update to tmp\workflow.md
+
+● Update(tmp\workflow.md)
+  ⎿  Rejected update to tmp\workflow.md
+
+❯ make a note bellow the diagram for now                                        
+
+● Update(tmp\workflow.md)
+  ⎿  Added 4 lines
+      57  
+      58  The `draft --> cancelled` transition is marked `?`: the spec on
+          ly says cancel returns `409` when the
+      59  order is already cancelled, so cancelling a draft seems allowed
+          , but the spec doesn't say what happens.
+      60 +                                                               
+      61 +**Note:** cancelling a draft is probably expected behavior. Rul
+         +e 2 says a draft is never sent to                              
+      62 +production, and rule 3 says cancelling a confirmed order cancel
+         +s its production orders, so a cancelled                        
+      63 +draft should simply have no production orders. To be verified l
+         +ater by a test (check the response).                           
+
+● I added your reasoning as a note below the order status diagram in
+  tmp/workflow.md, and left the diagram itself unchanged. The note says
+  cancelling a draft is probably expected (rules 2 and 3), that a cancelled
+  draft should have no production orders, and that a later test should check the
+  response.
+
+✻ Sautéed for 4s · done středa 23:22
+
+※ recap: You're building spec-based system and integration tests for the bakery orders/production exercise, and the diagrams of the schema and workflow are drafted in tmp/. Next, decide on a test plan, starting with cancelling a draft order. (turn off recaps in /config)
+
+❯ What is the current session time?                                             
+
+  Ran 3 shell commands · 1 failed (ctrl+o to expand)
+
+● It's 23:26 local time (UTC+1) on 2026-12-16.
+
+  I can't see when the session started, but the repository was cloned at 22:26
+  and your first commit was at 22:32. That puts the session at about 1 hour so
+  far.
+
+✻ Cooked for 8s · done středa 23:26
+
+❯ Ok, can you focus an any more ambiguities in SPEC.md                          
+
+● Besides the three gaps I raised with the diagrams (cancelling a draft, which
+  changes produce messages, and what "nothing changes" means), I found these.
+
+  Flow and timing
+  1. 15 s versus 30 s: rule 4 promises results within 15 s, but a failed send is
+     retried for about 30 s. Does the 15 s limit still apply when retries
+     happen?
+  2. Expired events: after an event becomes expired, nothing is described. Does
+     the order never reach production, and is that a valid end state?
+  3. Out-of-order end state (rule 6): it doesn't say what the result should be.
+     If a "confirm" message is processed after the order was cancelled, should
+     production plan anything? I'd assume production must match the order's
+     current state, but the spec doesn't say so.
+  4. Proving "never sent" (rule 2): how long should a test wait before saying a
+     draft wasn't sent? Should a draft have no change_event row at all? The spec
+     doesn't say whether creating an order writes one.
+
+  Orders API
+  5. What counts as invalid input (400) isn't defined: quantity of 0 or less,
+  empty items, a delivery date in the past, wrong types, extra fields, or an id
+  in the path that isn't a UUID.
+  6. 400 versus 422 priority: when a request has both an invalid field and an
+  unknown customer, which code wins?
+  7. Same product on two lines: is that allowed? If so, rule 1 means two
+  production orders.
+  8. A product turning inactive after creation: does confirming that order still
+  work?
+  9. Confirm or cancel an unknown order: 404 is only stated for GET.
+  10. Response body of the order endpoints isn't described: which fields, and
+  whether items are included.
+
+  Production API
+  11. POST /internal/events errors: the response for a missing or wrong secret,
+  an invalid body, or an unknown order id isn't specified.
+  12. GET /production-orders: the response without orderId, or for an unknown
+  order, isn't specified. Probably [].
+  13. result values in received_message (processed, skipped, failed) aren't
+  explained. For example, is a duplicate message skipped?
+
+  Concurrency
+  14. Simultaneous requests: if two requests confirm the same order at once, is
+  it exactly one 200 and one 409? The same question applies to confirm and
+  cancel racing each other.
+
+  Points 1, 3 and 14 matter most, because they decide what the async tests
+  assert.
+
+  I can add this list to tmp/ as spec-questions.md, next to the diagrams, if you
+  want to keep it.
+
+✻ Sautéed for 19s · done středa 23:29
+
+❯ add it below                                                                  
+
+  Did not run 1 call (ctrl+o to expand)
+  ⎿  $ cat >> tmp/workflow.md <<'EOF'
+     ## Open questions in SPEC.md…
+  ⎿  Interrupted · What should Claude do instead?
+
+❯ lets scratch it, prepare coomit for .mds                                      
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I dropped the list of open questions, so tmp/workflow.md doesn't have it. The
+  only uncommitted files are the two new diagram files:
+
+  - tmp/db-schema.md: the ER diagram of both databases
+  - tmp/workflow.md: the workflow sequence diagram, the order status diagram and
+    your note on cancelling drafts
+
+  Proposed commit message:
+
+  Add DB schema and workflow diagrams
+
+  Like the earlier commits, it would end with a Co-Authored-By: Claude line.
+
+  Should I commit tmp/db-schema.md and tmp/workflow.md to main with this
+  message?
+
+✻ Brewed for 4s · done středa 23:36
+
+❯ yes                                                                           
+
+  Committed 7bc0aeb (ctrl+o to expand)
+
+● I committed both diagram files to main as 7bc0aeb "Add DB schema and workflow
+  diagrams", with the same harmless line-ending warnings as before. The working
+  tree is clean.
+
+  The commit isn't pushed. main is 1 commit ahead of the remote.
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git?
+
+✻ Cooked for 3s · done středa 23:37
+❯ yes                                                                           
+
+  Pushed to main (ctrl+o to expand)
+
+● I pushed 7bc0aeb to https://github.com/martinbecka/artosoft-exercise.git.
+  Local main and the remote are in sync, and nothing is left to commit.
+
+✻ Sautéed for 5s · done středa 23:41
+
+❯ I want you to invoke 3 sub agents, to analyze SPEC.md for possible test       
+  cases, eahc for diffrent domain. you will serve as a judge later              
+
+● 3 background agents launched (↓ to manage)
+   ├ Test cases: Orders API
+   ├ Test cases: order-to-production flow
+   └ Test cases: messaging robustness
+
+● I started three subagents, each proposing test cases from SPEC.md for its own
+  domain:
+
+  1. Orders API: validation (400), unknown or inactive references (422), not
+     found (404), and status transitions and conflicts (409).
+  2. Order-to-production flow: rules 1–4, meaning one production order per line,
+     drafts never sent, cancel cascading to production orders, and the
+     15-second limit.
+  3. Messaging and robustness: POST /internal/events (secret header, body
+     checks), duplicates (rule 5), out-of-order messages (rule 6), queue retries
+     and expired, received_message, and concurrent confirm and cancel.
+
+  Each one follows the CLAUDE.md rules: no reading TASK.md, services/ or db/, no
+  changes to anything, every test creates its own data, no deleting rows, and
+  polling instead of fixed sleeps. They'll return test cases with priorities
+  plus the spec ambiguities they had to assume around. Once all three finish,
+  I'll judge the results.
+
+✻ Cooked for 26s · done středa 23:47
+
+● Agent "Test cases: Orders API" finished · 28s
+
+● The Orders API agent has finished with 20 test cases. I'll judge all three
+  together once the flow and messaging agents finish.
+
+✻ Churned for 1s · done středa 23:47
+
+● Agent "Test cases: order-to-production flow" finished · 39s
+
+● The order-to-production flow agent has finished with 13 test cases. Only the
+  messaging and robustness agent is still running, and I'll judge all three once
+  it finishes.
+
+✻ Crunched for 1s · done středa 23:47
+
+● Agent "Test cases: messaging robustness" finished · 43s
+
+● All three agents have finished: 20 Orders API cases, 13 flow cases and 15
+  messaging cases, 48 in total. All of them stuck to the rules: tests create
+  their own data, never delete rows, poll instead of sleeping, and none of the
+  agents read TASK.md, services/ or db/.
+
+  Scores
+
+  ┌─────────────┬───────┬───────────────────────────────────────────────────┐
+  │    Agent    │ Score │                      Verdict                      │
+  ├─────────────┼───────┼───────────────────────────────────────────────────┤
+  │ Messaging   │       │ Strongest set, aimed at the real risks:           │
+  │ (MSG)       │ 9/10  │ duplicates, replays, races. It has one test that  │
+  │             │       │ can't be run (MSG-15).                            │
+  ├─────────────┼───────┼───────────────────────────────────────────────────┤
+  │ Orders API  │ 8/10  │ Thorough on the 400/409/422 cases. A few expected │
+  │ (ORD)       │       │  results are guesses (ORD-16, 17 and 20).         │
+  ├─────────────┼───────┼───────────────────────────────────────────────────┤
+  │             │       │ Clear rule for when processing is done. Its proof │
+  │ Flow (FLOW) │ 8/10  │  that a draft is never sent is weak, and FLOW-10, │
+  │             │       │  12 and 13 add little.                            │
+  └─────────────┴───────┴───────────────────────────────────────────────────┘
+
+  Best tests
+
+  - MSG-02: replays the confirm message with its real message_id after the order
+    was cancelled. It tests rules 5 and 6 together with a realistic scenario.
+  - MSG-06: 10 confirms of the same order at once. It expects exactly one 200,
+    one queue event and no duplicate production orders.
+  - MSG-04: sends a message for a draft directly, then waits for processed_at
+    before checking that nothing was planned. This is the reliable way to prove
+    rule 2 without sleeping.
+  - FLOW-06 and FLOW-08: cancel cascades, including a cancel sent straight after
+    a confirm.
+  - The "done" signal (FLOW and MSG): never assert "nothing happened" until the
+    test's own received_message rows have processed_at. This rule should go into
+    a shared test helper.
+
+  Problems found
+
+  1. Overlaps to merge:
+     - Parallel confirms: ORD-18 and MSG-06.
+     - Confirm and cancel race: ORD-19 and MSG-08.
+     - Rapid confirm then cancel: FLOW-08 and MSG-05.
+     - Duplicate product on two lines: ORD-20 and FLOW-03.
+     - Queue bookkeeping: FLOW-09, MSG-13 and MSG-14.
+  2. FLOW-04 asserts more than the spec says. "No change_event row for a draft"
+     is stronger than rule 2, which only says a draft is never sent. Its
+     fallback check, waiting for an unrelated control order, isn't reliable
+     because of rule 6. Use MSG-04's approach instead.
+  3. MSG-15 (expiry after about 30 s) can't run. It needs production to be
+     broken, which would disrupt the shared environment. Drop it, or keep it as
+     a manual note.
+  4. Guessed expected results: ORD-16 (400 before 422), ORD-17 (non-UUID gives
+     404), and MSG-10 and MSG-11 (exact error codes). Assert only what's
+     certain: no 202, nothing recorded, no 500. Record the actual codes as
+     findings.
+  5. MSG-10 waits about 3 s before checking absence, which is close to a fixed
+     sleep. That's acceptable there, because a rejected message should never
+     produce a row.
+
+  Ambiguities the schema already answers
+
+  The agents couldn't read db/, but I did for the ER diagram, so several of
+  their guesses are already answered:
+  - change_event.entity_id is the order id, so tests can find their own events.
+  - Queue statuses are pending, sending, sent and expired.
+  - received_message has request_id, order_ids and result (processed, skipped or
+    failed), so a test can also check skipped for duplicates.
+  - Insert columns are known: customer(code, name), product_category(name),
+    product(sku, name, category_id, is_active).
+
+  Using column names this way doesn't break the "never derive from source code"
+  rule: tests need them to set up data, and no expected behavior comes from
+  them.
+
+  Suggested suite (about 25 tests)
+
+  - P1, Orders: ORD-01–07, ORD-09–11, plus ORD-12, 14 and 15 parameterized into
+    a few validation tests.
+  - P1, Flow: FLOW-01, 02, 06, 08 (merged with MSG-05), and FLOW-04 rewritten to
+    use MSG-04's approach.
+  - P1, Messaging: MSG-01, 02, 03, 04, 06 (merged with ORD-18), 09 and 10.
+  - P2: ORD-08, ORD-13, MSG-07, MSG-08 (merged with ORD-19), MSG-11, MSG-12,
+    FLOW-11, and FLOW-09 (merged with MSG-13).
+  - P3 or drop: ORD-16, 17 and 20/FLOW-03 as exploratory checks, FLOW-10, 12 and
+    13, and MSG-14 and 15.
+
+  I can save this judged plan as tmp/test-plan.md, with the merged tests written
+  out, as a base for implementing them.
+
+✻ Cogitated for 1m 38s · done středa 23:48
+
+❯ Ok, this is very exhausting and we dont have time for that. I want to         
+  prioritize tests by severity of selected domain (multitenant system) and also 
+  by rules coverage. can we create tests based upon rules, that will test       
+  whole flows, one test can verify multiply rules. limit is 4-6 tests.          
+
+● Yes. Here are 5 flow tests that cover all 6 rules. I ranked them by severity:
+  in a shared, multi-tenant system the worst failures are planning the wrong
+  amount for a customer (duplicates, lost cancels) or mixing up data between
+  customers. Input validation is low severity, so I've left it out.
+
+  #: T1
+  Test: Confirmed orders are planned correctly and kept per customer
+  Flow: Two customers each create a multi-line order and confirm in parallel.
+    Poll until each order has exactly one planned production order per line,
+    with the same product and quantity, within 15 s. Nothing from one order
+    appears under the other.
+  Rules: R1, R4, isolation
+  Severity: Critical
+  ────────────────────────────────────────
+  #: T2
+  Test: Cancel cascades, and late or replayed messages can't revive it
+  Flow: Confirm, then wait until everything is planned. Cancel and poll until
+    all production orders are cancelled within 15 s. Replay the original
+    confirm message (its real message_id), then send a fresh late message for
+    the same order. After both are processed, everything is still cancelled
+    with the same row count.
+  Rules: R3, R4, R5, R6
+  Severity: Critical
+  ────────────────────────────────────────
+  #: T3
+  Test: Duplicates never cause overproduction
+  Flow: 10 parallel confirms of one draft give exactly one 200. Wait for
+    planning, then deliver that order's real message 5 times in parallel. All
+    5 are recorded in received_message, and the production orders stay
+    identical: same ids, no extra rows.
+  Rules: R5, R1, concurrency
+  Severity: Critical
+  ────────────────────────────────────────
+  #: T4
+  Test: Drafts never reach production
+  Flow: Create a draft and send a message for it directly. After it's
+    processed, GET /production-orders returns []. Then confirm it, and it gets
+    planned within 15 s. Confirming again gives 409.
+  Rules: R2, R1, R4
+  Severity: High
+  ────────────────────────────────────────
+  #: T5
+  Test: Rapid confirm then cancel ends with nothing planned
+  Flow: Confirm, then cancel straight away. After all of the order's messages
+    are processed, no production order is planned: the list is either empty or
+    all cancelled.
+  Rules: R3, R6
+  Severity: High
+
+  Coverage: every rule is covered at least twice: R1 in T1/T3/T4, R2 in T4, R3
+  in T2/T5, R4 in T1/T2/T4, R5 in T2/T3, R6 in T2/T5. R2 has only T4, but that
+  test proves it without relying on timing.
+
+  Shared helpers go in tests/support/:
+  - createProducts: inserts the test's own customer, category and products,
+    never deleting anything.
+  - createOrder: creates the order through the API.
+  - sendEvent: posts to /internal/events with the secret header.
+  - waitUntilProcessed: polls until all of the order's messages have
+    processed_at, so "nothing happened" checks are reliable.
+
+  Should I write these 5 tests in tests/ and the shared helpers in
+  tests/support/?
+
+✻ Brewed for 17s · done středa 23:57
+
+❯ ok, coverage seems good. i would prefere even non-functional tests, but we    
+  will skip them for now. place the test table in tmp as md file                
+
+● Write(tmp\test-plan.md)
+  ⎿  Rejected write to tmp\test-plan.md
+       1 # Test plan
+       2 
+       3 Flow tests based on the rules in `SPEC.md`, prioritized by sever
+         ity for a shared, multi-tenant system:
+       4 the worst failures are planning the wrong amount for a customer 
+         (duplicates, lost cancels) or mixing
+       5 data between customers. Input validation and non-functional test
+         s are skipped for now.
+       6 
+       7 | # | Test | Flow | Rules | Severity |
+       8 |---|---|---|---|---|
+       9 | **T1** | **Confirmed orders are planned correctly and kept per
+          customer** | Two customers each create a multi-line order and c
+         onfirm in parallel. Poll until each order has exactly one `plann
+         ed` production order per line, with the same product and quantit
+         y, within 15 s. Nothing from one order appears under the other. 
+         | R1, R4, isolation | Critical |
+      10 | **T2** | **Cancel cascades, and late or replayed messages can'
+         t revive it** | Confirm, then wait until everything is planned. 
+         Cancel and poll until all production orders are `cancelled` with
+         in 15 s. Replay the original confirm message (its real `message_
+         id`), then send a fresh late message for the same order. After b
+         oth are processed, everything is still `cancelled` with the same
+          row count. | R3, R4, R5, R6 | Critical |
+     … +27 lines (ctrl+o to expand)
+
+❯ create the md but dont add part about code implementation like helpers        
+
+● Write(tmp\test-plan.md)
+  ⎿  Wrote 29 lines to tmp\test-plan.md
+      1 # Test plan
+      2 
+      3 Flow tests based on the rules in `SPEC.md`, prioritized by severi
+        ty for a shared, multi-tenant system:
+      4 the worst failures are planning the wrong amount for a customer (
+        duplicates, lost cancels) or mixing
+      5 data between customers. Input validation and non-functional tests
+         are skipped for now.
+      6 
+      7 | # | Test | Flow | Rules | Severity |
+     … +22 lines (ctrl+o to expand)
+
+● I created tmp/test-plan.md with three parts:
+
+  - Test table: T1–T5 with flow, rules and severity.
+  - Rule coverage: which tests cover each rule.
+  - Skipped for now: input validation and non-functional tests.
+
+  I left out the helpers and any other implementation details. The file isn't
+  committed yet.
+
+✻ Churned for 8s · done 0:02
+
+❯ also add that we will skip isolated functional tests (e.g. boundary value     
+  analysis and similar)                                                         
+
+● Update(tmp\test-plan.md)
+  ⎿  Added 1 line
+      26  ## Skipped for now
+      27  
+      28  - Input validation of the orders API (`400`, `404`, `409`, `422
+          `): low severity.
+      29 +- Isolated functional tests (e.g. boundary value analysis, equi
+         +valence partitioning): the plan focuses on whole flows.        
+      30  - Non-functional tests (load, timing under load, retries and ex
+          piry): later.
+
+● I added a line to "Skipped for now". It skips isolated functional tests, for
+  example boundary value analysis and equivalence partitioning, because the plan
+  focuses on whole flows. The file still isn't committed.
+
+✻ Sautéed for 3s · done 0:03
+
+❯ also skip tests for security of secrets for now                               
+
+● Update(tmp\test-plan.md)
+  ⎿  Added 1 line
+      27  
+      28  - Input validation of the orders API (`400`, `404`, `409`, `422
+          `): low severity.
+      29  - Isolated functional tests (e.g. boundary value analysis, equi
+          valence partitioning): the plan focuses on whole flows.
+      30 +- Security of secrets (e.g. `x-internal-secret` on `/internal/e
+         +vents`: missing or wrong secret).                              
+      31  - Non-functional tests (load, timing under load, retries and ex
+          piry): later.
+
+● I added security of secrets to "Skipped for now", for example calls to
+  /internal/events with a missing or wrong x-internal-secret. That section now
+  reads:
+
+  ## Skipped for now
+
+  - Input validation of the orders API (`400`, `404`, `409`, `422`): low
+  severity.
+  - Isolated functional tests (e.g. boundary value analysis, equivalence
+  partitioning): the plan focuses on whole flows.
+  - Security of secrets (e.g. `x-internal-secret` on `/internal/events`: missing
+  or wrong secret).
+  - Non-functional tests (load, timing under load, retries and expiry): later.
+
+  The file still isn't committed.
+
+✻ Brewed for 4s · done 0:04
+
+❯ or one change, add the negative security tests into the table. no rules,      
+  severity hight                                                                
+
+● Update(tmp\test-plan.md)  ⎿  Added 1 line
+      11  | **T3** | **Duplicates never cause overproduction** | 10 paral
+          lel confirms of one draft give exactly one `200`. Wait for plan
+          ning, then deliver that order's real message 5 times in paralle
+          l. All 5 are recorded in `received_message`, and the production
+           orders stay identical: same ids, no extra rows. | R5, R1, conc
+          urrency | Critical |
+      12  | **T4** | **Drafts never reach production** | Create a draft a
+          nd send a message for it directly. After it's processed, `GET /
+          production-orders` returns `[]`. Then confirm it, and it gets p
+          lanned within 15 s. Confirming again gives `409`. | R2, R1, R4 
+          | High |
+      13  | **T5** | **Rapid confirm then cancel ends with nothing planne
+          d** | Confirm, then cancel straight away. After all of the orde
+          r's messages are processed, no production order is `planned`: t
+          he list is either empty or all `cancelled`. | R3, R6 | High |
+      14 +| **T6** | **Internal events reject a missing or wrong secret**
+         + | Confirm an order and wait until it is planned. Send a messag
+         +e for it to `/internal/events` without the `x-internal-secret` 
+         +header, then with a wrong secret. Neither call returns `202`, n
+         +o `received_message` row is recorded for those `requestId`s, an
+         +d the production orders stay unchanged. | — | High |           
+      15  
+      16  ## Rule coverage
+      17  
+
+● Update(tmp\test-plan.md)
+  ⎿  Removed 1 line
+      28  
+      29  - Input validation of the orders API (`400`, `404`, `409`, `422
+          `): low severity.
+      30  - Isolated functional tests (e.g. boundary value analysis, equi
+          valence partitioning): the plan focuses on whole flows.
+      31 -- Security of secrets (e.g. `x-internal-secret` on `/internal/e
+         -vents`: missing or wrong secret).                              
+      31  - Non-functional tests (load, timing under load, retries and ex
+          piry): later.
+
+● I added the negative security test to the table as T6, covering no rule, with
+  severity High:
+
+  #: T6
+  Test: Internal events reject a missing or wrong secret
+  Flow: Confirm an order and wait until it's planned. Send a message for it to
+    /internal/events without the x-internal-secret header, then with a wrong
+    secret. Neither call returns 202, no received_message row is recorded for
+    those requestIds, and the production orders stay unchanged.
+  Rules: —
+  Severity: High
+
+  I removed the security line from "Skipped for now", since T6 now covers it.
+  The plan has 6 tests, which is still within your limit. The file isn't
+  committed.
+
+✻ Cogitated for 6s · done 0:06
+
+❯ ok, prepare commit message                                                    
+
+● Here's a proposed commit message:
+
+  Add test plan
+
+  The commit would only add tmp/test-plan.md, which has the 6 flow tests, the
+  rule coverage and the skipped areas. Like the earlier commits, it would end
+  with a Co-Authored-By: Claude line.
+
+  Should I commit tmp/test-plan.md to main with this message?
+
+✻ Baked for 1s · done 0:07
+
+❯ yes do so                                                                     
+
+  Committed 6731cf1 (ctrl+o to expand)
+
+● I committed tmp/test-plan.md to main as 6731cf1 "Add test plan", with the same
+  harmless line-ending warning as before. The working tree is clean.
+
+  The commit isn't pushed. main is 1 commit ahead of the remote.
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git?
+
+✻ Brewed for 3s · done 0:08
+
+❯ ok, we will star with helpers for db seeding                                  
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Write(tests\support\db.ts)
+  ⎿  Rejected write to tests\support\db.ts
+      1 import { randomUUID } from 'node:crypto';
+      2 import pg from 'pg';
+      3 
+      4 // Seeding of reference data that has no API (customers, categori
+        es, products), as SPEC.md says.
+      5 // The database is shared and holds real data: these helpers only
+         INSERT new rows with unique
+      6 // values and never update or delete anything. Orders are never s
+        eeded here, only through the API.
+      7 
+      8 /** Prefix that marks every row created by the tests, so test dat
+        a is easy to recognise. */
+      9 const TEST_PREFIX = 'qa-test';
+     … +49 lines (ctrl+o to expand)
+
+● Write(tests\support\fixtures.ts)
+  ⎿  Rejected write to tests\support\fixtures.ts
+       1 import { test as base } from '@playwright/test';
+       2 import pg from 'pg';
+       3 import { ORDERS_DB_URL } from './env.ts';
+       4 
+       5 type WorkerFixtures = {
+       6   /** Connection pool to `orders_db`, one per worker, closed whe
+         n the worker ends. */
+       7   ordersDb: pg.Pool;
+       8 };
+       9 
+      10 export const test = base.extend<{}, WorkerFixtures>({
+     … +11 lines (ctrl+o to expand)
+
+❯ no, i want to analyze db first and think about what data to seed. can you     
+  start the container and prepare me a connection string for dbeaver?           
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I started everything with npm run up. Postgres and both services report
+  healthy.
+
+  Connection details for DBeaver (New Database Connection → PostgreSQL):
+
+  ┌──────────┬───────────┐
+  │  Field   │   Value   │
+  ├──────────┼───────────┤
+  │ Host     │ localhost │
+  ├──────────┼───────────┤
+  │ Port     │ 55432     │
+  ├──────────┼───────────┤
+  │ Database │ orders_db │
+  ├──────────┼───────────┤
+  │ Username │ qa        │
+  ├──────────┼───────────┤
+  │ Password │ qa        │
+  └──────────┴───────────┘
+
+  JDBC URL, if you'd rather paste one:
+  jdbc:postgresql://localhost:55432/orders_db
+
+  The second database, production_db, is on the same server. Either create a
+  second connection with jdbc:postgresql://localhost:55432/production_db, or
+  tick "Show all databases" on the connection's PostgreSQL tab to see both under
+  one connection.
+
+  The containers keep running until stopped. Stopping them with npm run down
+  deletes all data, so I'll ask first, as the rules say.
+
+✻ Cogitated for 16s · done 0:10
+
+❯ ok, give me selects for all tables in first table and all selects in secod db 
+
+● Here are the selects, one per table, grouped by database.
+
+  orders_db
+  SELECT * FROM customer;
+  SELECT * FROM product_category;
+  SELECT * FROM product;
+  SELECT * FROM customer_order;
+  SELECT * FROM customer_order_item;
+  SELECT * FROM change_event;
+
+  production_db
+  SELECT * FROM received_message;
+  SELECT * FROM production_order;
+
+  In DBeaver, make sure the SQL editor is attached to the right database, since
+  each set only works in its own one. To run every statement in the script at
+  once, press Alt+X; each result opens in its own tab.
+
+✻ Cooked for 2s · done 0:12
+
+❯ ok, can you inspect orders_db and think about possible ways of data seeding   
+  without the need to create redundant rows? ie what can be inserted once and   
+  what must be dynamically created                                              
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I looked at orders_db with read-only selects. It holds only the demo data: 3
+  customers, 2 categories, 4 products (one inactive), 2 orders and 1 queue
+  event. The demo order numbers are OB-000001 and OB-000002. The sequence starts
+  at 1001, so new orders get OB-001001 and up.
+
+  Seed once: reference data
+
+  Tests never change customers, categories or products; they only use them to
+  create orders. Since every check is made per orderId (GET 
+  /production-orders?orderId=), parallel tests can share them without
+  interfering. Our 6 tests need:
+
+  ┌──────────────────┬────────┬─────────────────────────────────────────────┐
+  │      Table       │  Rows  │                     Why                     │
+  ├──────────────────┼────────┼─────────────────────────────────────────────┤
+  │ customer         │ 2      │ T1 needs two separate customers for the     │
+  │                  │        │ isolation check.                            │
+  ├──────────────────┼────────┼─────────────────────────────────────────────┤
+  │ product_category │ 1      │ Only needed because product requires a      │
+  │                  │        │ category.                                   │
+  ├──────────────────┼────────┼─────────────────────────────────────────────┤
+  │                  │ 3      │ Enough for orders with several lines. An    │
+  │ product          │ active │ inactive product isn't needed, since the    │
+  │                  │        │ plan has no 422 tests.                      │
+  └──────────────────┴────────┴─────────────────────────────────────────────┘
+
+  How, without creating redundant rows:
+  - Fixed ids: give these rows ids in their own range, for example
+    0a5e0000-…-000000000001, with codes and SKUs like QA-TEST-CUST-1 and
+    QA-TEST-PROD-1.
+  - Idempotent inserts: use INSERT … ON CONFLICT DO NOTHING once per test run,
+    from Playwright's global setup. The first run creates the 6 rows, and every
+    later run inserts nothing. The table never grows, and nothing is ever
+    deleted.
+  - No reliance on demo data: the tests create these rows themselves, so they
+    don't break the "never relies on existing data" rule. They only reuse what
+    earlier runs created.
+
+  Created dynamically: per test, never seeded
+
+  - customer_order and customer_order_item: only through POST /orders, as the
+    spec requires. Each test creates its own order.
+  - change_event, received_message and production_order: the system creates
+    these, and tests only read them, filtered by their own orderId or requestId.
+
+  Risks of shared reference rows
+
+  1. Someone could change our rows, for example deactivate a product, because
+     other people use the database. Setup could check that our rows are still as
+     expected and fail with a clear message. I wouldn't add an UPDATE to fix
+     them automatically.
+  2. A future test that changes a product, for example deactivating it after an
+     order is created, would need its own product created on the fly. None of
+     the 6 planned tests does that.
+
+  Trade-off: creating a new catalog in every test is simpler to reason about,
+  but it adds about 6 rows of test data per test on every run.
+
+  I'd recommend the fixed, seed-once catalog: it fits the "don't pollute shared
+  data" goal best. It means adding a small globalSetup file to
+  playwright.config.ts, which isn't a protected file.
+
+✻ Brewed for 21s · done 0:15
+
+❯ reason not to use existing product and product_catogory and only create       
+  testing customers?                                                            
+
+● Using existing products and categories would work technically: the tests never
+  change them, and every check is per orderId. The reasons against it:
+
+  1. It breaks your own rule. CLAUDE.md says each test "never relies on existing
+     data". Products are existing data, so this approach would need a rule
+     change.
+  2. The data isn't under our control. In the real system, products come from an
+     import, and other people use the database. A product can be deactivated,
+     renamed or removed by the next import, and the tests would then fail with
+     422 for reasons that have nothing to do with the code under test.
+  3. Environments differ. The demo ids (d0000000-…) exist only in this seed. On
+     another database, the tests would need a lookup such as "pick any active
+     product", which makes them less predictable.
+  4. Real production gets polluted. Production orders for real products could
+     show up in real planning or reports for those products. Test-only products
+     keep all test results clearly separate, and test customers alone only
+     partly fix that.
+  5. The difference is tiny anyway. Our own catalog is 1 category and 3
+     products, inserted once with ON CONFLICT DO NOTHING. That's 4 rows for all
+     time, so the saving is close to nothing.
+
+  When existing products would be fine: if you treat the catalog as stable
+  reference data, the setup could look up active products at the start of each
+  run instead of using fixed ids. That's a reasonable compromise, but it means
+  changing the CLAUDE.md rule.
+
+  I'd still create the 4 catalog rows: it costs almost nothing and removes risks
+  2–4 entirely.
+
+✻ Sautéed for 8s · done 0:18
+
+❯ ok, valid points. based upon this, can you propose fictional rows, similar to 
+  original ones, but with explicit identifiers like QA-TEST.. ?                 
+
+● Here's a proposal. The rows mirror the demo data (Czech bakery names, the same
+  SKU style) but are clearly marked as test data. They use their own id range
+  starting with f, which doesn't collide with the demo prefixes c0, ca, d0, a0
+  and e0.
+
+  customer (2 rows)
+
+  ┌──────────────────────────────────────┬─────────────────┬─────────────────┐
+  │                  id                  │      code       │      name       │
+  ├──────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ f1000000-0000-4000-8000-000000000001 │ QA-TEST-KAVARNA │ QA-TEST Kavárna │
+  │                                      │                 │  Testovací      │
+  ├──────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ f1000000-0000-4000-8000-000000000002 │ QA-TEST-OBCHOD  │ QA-TEST Obchod  │
+  │                                      │                 │ Testovací       │
+  └──────────────────────────────────────┴─────────────────┴─────────────────┘
+
+  product_category (1 row)
+
+  ┌──────────────────────────────────────┬────────────────┐
+  │                  id                  │      name      │
+  ├──────────────────────────────────────┼────────────────┤
+  │ f2000000-0000-4000-8000-000000000001 │ QA-TEST Pečivo │
+  └──────────────────────────────────────┴────────────────┘
+
+  product (3 rows, all active)
+
+  ┌────────────────┬────────────────┬───────────┬────────────────┬───────────┐
+  │       id       │      sku       │   name    │  category_id   │ is_active │
+  ├────────────────┼────────────────┼───────────┼────────────────┼───────────┤
+  │ f3000000-0000- │                │ QA-TEST   │                │           │
+  │ 4000-8000-0000 │ QA-TEST-CHL-50 │ Chléb     │ f2000000-…-000 │ true      │
+  │ 00000001       │ 0              │ pšeničný  │ 000000001      │           │
+  │                │                │ 500 g     │                │           │
+  ├────────────────┼────────────────┼───────────┼────────────────┼───────────┤
+  │ f3000000-0000- │                │ QA-TEST   │ f2000000-…-000 │           │
+  │ 4000-8000-0000 │ QA-TEST-ROH-43 │ Rohlík 43 │ 000000001      │ true      │
+  │ 00000002       │                │  g        │                │           │
+  ├────────────────┼────────────────┼───────────┼────────────────┼───────────┤
+  │ f3000000-0000- │                │ QA-TEST   │                │           │
+  │ 4000-8000-0000 │ QA-TEST-KOL-80 │ Koláč     │ f2000000-…-000 │ true      │
+  │ 00000003       │                │ tvarohový │ 000000001      │           │
+  │                │                │  80 g     │                │           │
+  └────────────────┴────────────────┴───────────┴────────────────┴───────────┘
+
+  The insert, idempotent so it runs safely on every test run:
+  INSERT INTO customer (id, code, name) VALUES
+    ('f1000000-0000-4000-8000-000000000001', 'QA-TEST-KAVARNA', 'QA-TEST Kavárna
+  Testovací'),
+    ('f1000000-0000-4000-8000-000000000002', 'QA-TEST-OBCHOD', 'QA-TEST Obchod 
+  Testovací')
+  ON CONFLICT DO NOTHING;
+
+  INSERT INTO product_category (id, name) VALUES
+    ('f2000000-0000-4000-8000-000000000001', 'QA-TEST Pečivo')
+  ON CONFLICT DO NOTHING;
+
+  INSERT INTO product (id, sku, name, category_id, is_active) VALUES
+    ('f3000000-0000-4000-8000-000000000001', 'QA-TEST-CHL-500', 'QA-TEST Chléb 
+  pšeničný 500 g', 'f2000000-0000-4000-8000-000000000001', true),
+    ('f3000000-0000-4000-8000-000000000002', 'QA-TEST-ROH-43', 'QA-TEST Rohlík 
+  43 g', 'f2000000-0000-4000-8000-000000000001', true),
+    ('f3000000-0000-4000-8000-000000000003', 'QA-TEST-KOL-80', 'QA-TEST Koláč 
+  tvarohový 80 g', 'f2000000-0000-4000-8000-000000000001', true)
+  ON CONFLICT DO NOTHING;
+
+  Notes:
+  - Easy to find: every code, SKU and name starts with QA-TEST, so WHERE code 
+    LIKE 'QA-TEST%' finds all test data.
+  - Re-runs are safe: ON CONFLICT DO NOTHING without a target skips the row on
+    any unique clash (id, code, SKU or category name), so later runs insert
+    nothing.
+  - Changed rows go unnoticed by the insert: if someone has changed our rows,
+    for example deactivated a product, this insert won't notice. Setup should
+    then check the rows and fail with a clear message.
+
+  I haven't run anything. You can try the insert in DBeaver first if you like.
+
+✻ Cooked for 12s · done 0:20
+
+❯ Ok, put this for now into .md file in tmp                                     
+
+● Write(tmp\seed-data.md)
+  ⎿  Wrote 68 lines to tmp\seed-data.md
+       1 # Test seed data (orders_db)
+       2 
+       3 Reference data the tests need but that has no API (customers, ca
+         tegories, products). It is inserted
+       4 once per test run and reused; tests never change it. Orders are 
+         always created through the API.
+       5 
+       6 The rows mirror the demo data but are clearly marked as test dat
+         a:
+       7 
+     … +61 lines (ctrl+o to expand)
+
+● I created tmp/seed-data.md. It contains:
+
+  - The proposed rows: 2 customers, 1 category and 3 products, all marked
+    QA-TEST and using ids in the f range.
+  - The insert: idempotent, using ON CONFLICT DO NOTHING.
+  - Dynamic data: which tables are only created through the API or by the
+    system.
+  - Risks: changed rows going unnoticed, and future tests that would need their
+    own product.
+
+  I haven't run the SQL, and nothing is committed. main also still has the
+  unpushed test-plan commit.
+
+✻ Crunched for 14s · done 0:21
+❯ prepare commit message                                                        
+
+● Here's a proposed commit message:
+
+  Add test seed data proposal
+
+  The commit would only add tmp/seed-data.md. Like the earlier commits, it would
+  end with a Co-Authored-By: Claude line.
+
+  Should I commit tmp/seed-data.md to main with this message?
+
+✻ Cooked for 1s · done 0:22
+
+❯ yes                                                                           
+
+  Committed 0b9f54d (ctrl+o to expand)
+
+● I committed tmp/seed-data.md to main as 0b9f54d "Add test seed data proposal",
+  with the usual harmless line-ending warning. The working tree is clean.
+
+  Nothing is pushed yet: main is 2 commits ahead of the remote, this one and
+  "Add test plan".
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git?
+
+✻ Sautéed for 3s · done 0:22
+
+❯ ok, how would you inser these data into db?                                   
+
+● I'd do it with a Playwright global setup: one small file that runs once before
+  any test, inserts the rows, and checks them.
+
+  1. Constants file, tests/support/seed.ts
+  - Holds the fixed ids (2 customers, 1 category, 3 products) and the insert SQL
+    from tmp/seed-data.md.
+  - Tests import the ids from here, so they never hardcode UUIDs.
+
+  2. Global setup, tests/support/global-setup.ts
+  - Connects to orders_db with pg, using ORDERS_DB_URL from env.ts.
+  - Runs the 3 inserts in one transaction, each with ON CONFLICT DO NOTHING. If
+    two people start test runs at the same time, the conflicts are skipped
+    instead of failing.
+  - Then checks with a SELECT that all 6 rows exist with the expected values,
+    for example products still is_active = true. If not, it stops the whole run
+    with a clear error such as "Seed product QA-TEST-ROH-43 was changed:
+    is_active = false". It never fixes rows with an UPDATE.
+  - Closes the connection.
+
+  3. Register it in playwright.config.ts with one line:
+  globalSetup: './tests/support/global-setup.ts',
+
+  Why this approach:
+  - Runs once per run, before the 4 parallel workers start, so they never race
+    each other on the inserts.
+  - No change to how tests are written: tests just use the ids from seed.ts.
+  - Fails fast with a clear message if the shared data is broken, instead of 6
+    confusing 422 failures.
+
+  Alternative: a Playwright setup project, a seed.setup.ts file that the other
+  tests depend on. Playwright recommends this nowadays because it shows up in
+  the report and supports traces. For one SQL insert and a check, that's more
+  machinery than needed, so I'd stay with globalSetup.
+
+  Prerequisite: node_modules isn't installed yet, so running tests or the type
+  check first needs npm install. That's on the "Ask first" list.
+
+  Should I write these files and register the global setup in
+  playwright.config.ts?
+
+✻ Brewed for 11s · done 0:23
+
+❯ first proposal seems valid. do the full instalation according to readme.md,   
+  and run the exercise test before you move to seeding                          
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● The setup from README.md is done, and the example test passes.
+
+  1. npm install: added 100 packages with 0 vulnerabilities, and
+     package-lock.json didn't change.
+  2. npm run up: already done earlier. Postgres, orders and production are all
+     still running and healthy.
+  3. npm test: the example test an unknown order returns 404 passed in 33 ms.
+  4. npm run type-check: I also ran this one, and it found no errors.
+
+  npm printed one warning: the esbuild package's install script wasn't run,
+  because npm now asks for approval of such scripts. Nothing has needed it so
+  far. npm run up builds the services inside Docker, so they aren't affected,
+  and the test and type check ran fine without it.
+
+  There are no file changes from the install. Next is the seeding: seed.ts,
+  global-setup.ts and the one line in playwright.config.ts, as proposed. Should
+  I write them?
+
+✻ Cooked for 17s · done 0:25
+
+❯ yes, continue                                                                 
+
+● Write(tests\support\seed.ts)
+  ⎿  Wrote 19 lines to tests\support\seed.ts
+       1 // Reference data the tests need but that has no API (see tmp/se
+         ed-data.md).
+       2 // It is inserted once per test run by global-setup.ts and reuse
+         d by all tests; tests never change it.
+       3 // Every code, SKU and name starts with QA-TEST, and ids use the
+         ir own range starting with `f`.
+       4 
+       5 export const SEED_CUSTOMERS = {
+       6   kavarna: { id: 'f1000000-0000-4000-8000-000000000001', code: '
+         QA-TEST-KAVARNA', name: 'QA-TEST Kavárna Testovací' },
+     … +13 lines (ctrl+o to expand)
+
+● Write(tests\support\global-setup.ts)
+  ⎿  Wrote 89 lines to tests\support\global-setup.ts
+       1 import pg from 'pg';
+       2 import { ORDERS_DB_URL } from './env.ts';
+       3 import { SEED_CATEGORY, SEED_CUSTOMERS, SEED_PRODUCTS } from './
+         seed.ts';
+       4 
+       5 // Runs once before all tests. Inserts the seed rows if they are
+          missing, then checks that they are
+       6 // still as expected. The database is shared and holds real data
+         : this only INSERTs with
+       7 // ON CONFLICT DO NOTHING, and never updates or deletes anything
+     … +83 lines (~3 KB) (ctrl+o to expand)
+
+● Update(playwright.config.ts)
+  ⎿  Added 1 line
+      3  
+      4  export default defineConfig({
+      5    testDir: './tests',
+      6 +  globalSetup: './tests/support/global-setup.ts',               
+      7    fullyParallel: true,
+      8    workers: 4,
+      9    retries: 0,
+
+● Now I'll type-check, then run the tests twice: the first run should insert the
+  rows, and the second should insert nothing.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Seeding works, and runs are idempotent.
+
+  What I added:
+  - tests/support/seed.ts: the fixed ids, codes and names, for example
+    SEED_CUSTOMERS.kavarna.id and SEED_PRODUCTS.bread.id. Tests will import
+    these instead of hardcoding UUIDs.
+  - tests/support/global-setup.ts: runs once before all tests. It inserts the 6
+    rows in one transaction with ON CONFLICT DO NOTHING, then checks them. If a
+    row is missing, changed or inactive, it stops the run with a clear list of
+    problems. It never updates or deletes anything.
+  - playwright.config.ts: one new line, globalSetup: 
+    './tests/support/global-setup.ts'.
+
+  Checks:
+  - Type check: no errors.
+  - npm test, run twice: the example test passed both times.
+  - Database: exactly 2 customers, 1 category and 3 products marked QA-TEST, all
+    products active. The second run added no duplicates.
+
+  I didn't test the failure path, where someone changes our rows. That would
+  mean deactivating one of them, and the rules say we never update rows.
+
+  Nothing is committed. main also has 2 earlier commits that aren't pushed.
+
+✻ Baked for 22s · done 0:26
+
+❯ ok, for testing purposes, run npm down, up, check rows are not exisitng, up   
+  tests, row exists                                                             
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● The seeding works on a fresh database: the rows didn't exist before the test
+  run and did after it.
+
+  ┌───────────────────┬──────────────────────────────────────────────────────┐
+  │       Step        │                        Result                        │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ npm run down      │ Containers and data volume removed                   │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ npm run up        │ Postgres, orders and production healthy              │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ Rows before tests │ 0 customers, 0 categories, 0 products marked QA-TEST │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ npm test          │ 1 passed                                             │
+  ├───────────────────┼──────────────────────────────────────────────────────┤
+  │ Rows after tests  │ 2 customers, 1 category, 3 products                  │
+  └───────────────────┴──────────────────────────────────────────────────────┘
+
+  The database is fresh now: only the demo data plus our 6 seed rows. Nothing is
+  committed yet.
+
+✻ Brewed for 16s · done 0:29
+
+❯ ok, prepare commit                                                            
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Here's a proposed commit message:
+
+  Add DB seeding for test reference data
+
+  The commit would include 3 files:
+  - tests/support/seed.ts: the fixed ids and names of the seed rows
+  - tests/support/global-setup.ts: the idempotent insert and the check
+  - playwright.config.ts: registers the global setup (1 line)
+
+  Like the earlier commits, it would end with a Co-Authored-By: Claude line.
+
+  Should I commit these 3 files to main with this message?
+
+✻ Worked for 4s · done 0:29
+
+❯ yes                                                                           
+
+  Committed 91a290a (ctrl+o to expand)
+
+● I committed the 3 seeding files to main as 91a290a "Add DB seeding for test
+  reference data", with the usual harmless line-ending warnings. The working
+  tree is clean.
+
+  Nothing is pushed yet: main is 3 commits ahead of the remote ("Add test plan",
+  "Add test seed data proposal" and this one).
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git?
+
+✻ Brewed for 4s · done 0:30
+
+❯ can you show me current sesion time?                                          
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● It's 00:30 local time on 2026-12-17.
+
+  Counting from the repository clone at 22:26 yesterday, the session has run for
+  about 2 hours 3 minutes.
+✻ Crunched for 3s · done 0:30
+
+❯ has the push finished? if not push to main                                    
+
+  Pushed to main (ctrl+o to expand)
+
+● No, nothing had been pushed: I was waiting for your OK. I've pushed now, so
+  https://github.com/martinbecka/artosoft-exercise.git has the 3 waiting
+  commits:
+
+  - 6731cf1 Add test plan
+  - 0b9f54d Add test seed data proposal
+  - 91a290a Add DB seeding for test reference data
+
+  Local main and the remote are in sync, and nothing is left to commit.
+
+✻ Brewed for 5s · done 0:31
+
+❯ now, prepare the tests script(s) according to test plan                       
+
+● I'll check the actual API responses first. The spec doesn't define the
+  response bodies, so I'll create one order with our seed data and look at what
+  comes back. This only observes the running system and doesn't read any source
+  code.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The responses are clear, and the order lines carry ids that match orderItemId
+  in production. I'll write the helpers and the tests now.
+
+● Write(tests\support\fixtures.ts)
+  ⎿  Wrote 29 lines to tests\support\fixtures.ts
+       1 import { test as base } from '@playwright/test';
+       2 import pg from 'pg';
+       3 import { ORDERS_DB_URL, PRODUCTION_DB_URL } from './env.ts';
+       4 
+       5 // Read-only database access for the tests: one small pool per w
+         orker and database.
+       6 // Tests only SELECT through these; seed data is inserted once b
+         y global-setup.ts.
+       7 
+       8 type WorkerFixtures = {
+     … +21 lines (ctrl+o to expand)
+
+● Write(tests\support\api.ts)
+  ⎿  Wrote 85 lines to tests\support\api.ts
+      1 import { randomUUID } from 'node:crypto';
+      2 import { type APIRequestContext, type APIResponse, expect } from 
+        '@playwright/test';
+      3 import { INTERNAL_SECRET, PRODUCTION_URL } from './env.ts';
+      4 
+      5 // Thin wrappers around the HTTP APIs described in SPEC.md.
+      6 
+      7 export type OrderStatus = 'draft' | 'confirmed' | 'cancelled';
+      8 export type OrderItem = { id: string; productId: string; quantity
+        : number };
+     … +77 lines (ctrl+o to expand)
+
+● Write(tests\support\queue.ts)
+  ⎿  Wrote 86 lines to tests\support\queue.ts
+       1 import { expect } from '@playwright/test';
+       2 import type pg from 'pg';
+       3 
+       4 // Read-only views of the queue (orders_db.change_event) and of 
+         what production received
+       5 // (production_db.received_message), used to know when processin
+         g of an order has finished.
+       6 
+       7 /** Rule 4: production orders are created or cancelled within 15
+          s of the request. */
+     … +79 lines (ctrl+o to expand)
+
+● Write(tests\flows.spec.ts)
+  ⎿  Wrote 171 lines to tests\flows.spec.ts
+       1 import { randomUUID } from 'node:crypto';
+       2 import {
+       3   cancelOrder,
+       4   confirmOrder,
+       5   createOrder,
+       6   expectedPlan,
+       7   getProductionOrders,
+       8   planOf,
+       9   sendEvent,
+      10 } from './support/api.ts';
+     … +161 lines (ctrl+o to expand)
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Update(tests\support\fixtures.ts)
+  ⎿  Added 5 lines, removed 3 lines
+      10    productionDb: pg.Pool;
+      11  };
+      12  
+      13 -function poolFixture(connectionString: string) {               
+      13 +function poolFixture(                                          
+      14 +  connectionString: string,                                    
+      15 +): [({}, use: (pool: pg.Pool) => Promise<void>) => Promise<void
+         +>, { scope: 'worker' }] {                                      
+      16    return [
+      15 -    async ({}, use: (pool: pg.Pool) => Promise<void>) => {     
+      17 +    async ({}, use) => {                                       
+      18        const pool = new pg.Pool({ connectionString, max: 2 });
+      19        await use(pool);
+      20        await pool.end();
+      21      },
+      22      { scope: 'worker' },
+      21 -  ] as const;                                                  
+      23 +  ];                                                           
+      24  }
+      25  
+      26  export const test = base.extend<{}, WorkerFixtures>({
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Two tests failed, and both failures look like real bugs in the system rather
+  than mistakes in the tests. I'll check the database for both orders to
+  confirm.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Both failing tests are real bugs: production acknowledged the cancel but left
+  both orders planned, and five repeats of one requestId each created new
+  orders, leaving 12 instead of 2. I'm rerunning the suite to check whether the
+  failures are consistent. · summary
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● I wrote the 6 tests from the test plan. They run in about 17 seconds: 4 pass
+  and 2 fail, and the 2 failures are real bugs in the system, not problems with
+  the tests. The second run gave the same result.
+
+  ┌────────────────────────────────────────────────┬────────┐
+  │                      Test                      │ Result │
+  ├────────────────────────────────────────────────┼────────┤
+  │ T1: planned per line, kept per customer        │ ✓      │
+  ├────────────────────────────────────────────────┼────────┤
+  │ T2: cancel cascades, late or replayed messages │ ✘ bug  │
+  ├────────────────────────────────────────────────┼────────┤
+  │ T3: duplicates never cause overproduction      │ ✘ bug  │
+  ├────────────────────────────────────────────────┼────────┤
+  │ T4: drafts never reach production              │ ✓      │
+  ├────────────────────────────────────────────────┼────────┤
+  │ T5: rapid confirm then cancel                  │ ✓      │
+  ├────────────────────────────────────────────────┼────────┤
+  │ T6: missing or wrong secret is rejected        │ ✓      │
+  └────────────────────────────────────────────────┴────────┘
+
+  Bugs found
+
+  1. Cancelling a confirmed order doesn't cancel its production orders (breaks 
+     rule 3, high severity). The cancel message reaches production but is marked
+     skipped. Both production orders stay planned, so the bakery would bake a
+     cancelled order. T5, which cancels before planning finishes, passes, so
+     this hits orders that were already planned.
+  2. Repeated messages create extra production orders (breaks rule 5, critical 
+     severity). Delivering the same requestId 5 times in parallel created 5
+     extra sets of production orders: 12 rows instead of 2, which means 6×
+     overproduction.
+
+  What I added
+
+  - tests/flows.spec.ts: tests T1–T6, each named with the rules it covers.
+  - tests/support/api.ts: wrappers for the HTTP calls and for comparing the
+    plan.
+  - tests/support/queue.ts: read-only queries and waitUntilProcessed. It waits
+    until all queue events are sent and every received message for the order has
+    processed_at set. Checks like "nothing changed" only run after that.
+  - tests/support/fixtures.ts: one read-only connection pool per worker for each
+    database.
+
+  Before writing the tests, I created and confirmed one order by hand to see the
+  shape of the API responses. The spec doesn't define them, and I didn't read
+  any source code. That order and the test orders all belong to our QA-TEST
+  customers, and nothing was deleted. The type check passes, and nothing is
+  committed.
+
+  The two failing tests are the intended result: they document the bugs. I can
+  write the bug descriptions into a file in tmp/ (steps, expected, actual) to go
+  with the commit.
+
+✻ Worked for 2m 22s · done 0:35
+
+❯ i see. for now prepare commit message                                         
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Here's a proposed commit message:
+
+  Add flow tests T1–T6 from test plan
+
+  T2 and T3 fail on purpose: they expose real bugs.
+  - T2: cancelling a planned order leaves its production orders planned (R3).
+  - T3: repeated messages with the same requestId create extra production orders
+  (R5).
+
+  The commit would include 4 new files:
+  - tests/flows.spec.ts
+  - tests/support/api.ts
+  - tests/support/queue.ts
+  - tests/support/fixtures.ts
+
+  Like the earlier commits, it would end with a Co-Authored-By: Claude line.
+
+  Should I commit these 4 files to main with this message?
+
+✻ Cogitated for 3s · done 0:36
+
+❯ only single line "Add flow tests T1-T6 from test plan"                        
+
+● Updated commit message:
+
+  Add flow tests T1-T6 from test plan
+
+  It would cover the 4 new files: tests/flows.spec.ts, tests/support/api.ts,
+  tests/support/queue.ts and tests/support/fixtures.ts. Like the earlier
+  commits, it would end with a Co-Authored-By: Claude line, unless you want that
+  left out too.
+
+  Should I commit these 4 files to main with this message?
+
+✻ Brewed for 3s · done 0:37
+
+❯ now add rule to CLAUDE.md to use short single sentence for commit message     
+
+● Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      1  # Rules
+      2  
+      3 -- **Git:** work only on `main`; never create branches; never for
+        -ce-push, rebase or reset                                        
+      3 +- **Git:** work only on `main`; never create branches; never for
+        +ce-push, rebase or reset; commit message is one short sentence  
+      4  - **Never read:** `TASK.md` (with any tool, including grep or se
+         arch)
+      5  - **Never modify:** `db/`, `services/`, `Dockerfile`, `docker-co
+         mpose.yml`, `.dockerignore` (no edits, deletes, renames or new f
+         iles)
+      6  - **Database:** contains real user data; tests must never clean 
+         it in any way (no `DELETE`, `TRUNCATE`, `DROP` or reset); tests 
+         may only touch rows they created themselves; never delete rows, 
+         not even their own
+
+● I added the rule to the Git line in CLAUDE.md:
+
+  - **Git:** work only on `main`; never create branches; never force-push,
+  rebase or reset; commit message is one short sentence
+
+  As written, the rule covers the message itself. I'd still add the
+  Co-Authored-By: Claude line at the end unless you want it gone too, in which
+  case I'd add that to the rule.
+
+  Nothing is committed: the 4 test files and this CLAUDE.md change are waiting.
+  I'd make two commits, each with a one-sentence message:
+  1. The tests: "Add flow tests T1-T6 from test plan", with the 4 test files.
+  2. The rule: "Add commit message rule to CLAUDE.md", with CLAUDE.md.
+
+  Should I make these two commits on main?
+
+✻ Brewed for 5s · done 0:38
+
+❯ yes, do so                                                                    
+  Ran 1 shell command (ctrl+o to expand)
+
+● I made both commits on main, with the usual harmless line-ending warnings:
+  - eeda38e Add flow tests T1-T6 from test plan
+  - bbc6cda Add commit message rule to CLAUDE.md
+
+  The working tree is clean. Nothing is pushed yet, and main is 2 commits ahead
+  of the remote.
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git?
+
+✻ Sautéed for 4s · done 0:38
+
+❯ yes                                                                           
+
+  Pushed to main (ctrl+o to expand)
+
+● I pushed both commits to https://github.com/martinbecka/artosoft-exercise.git.
+  Local main and the remote are in sync, and nothing is left to commit.
+
+✻ Baked for 5s · done 0:38
+
+❯ ok, i want to confirm bugs myself. can you prepare me postman collection in   
+  tmp that i can import?                                                        
+
+● The collection needs a request flow you can click through, so first I'll check
+  how the duplicates bug behaves with requests sent one at a time, as Postman
+  sends them. The test only used parallel sends.
+
+  Did not run 1 call (ctrl+o to expand)
+  ⎿  $ D=$(date -d '+3 day' +%F) && O=$(curl -s -X POST localhost:3200/orders -H 'content-type: application/json' -d "{\"customerId\":\"f1000000-0000-4000-8000-000000000002\",\"deliveryDate\":\"$D\",\"items\":[{\"productId\":\"f3000000-0000-4000-8000-000000000001\",\"quantity\":2},{\"productId\":\"f3000…
+  ⎿  Interrupted · What should Claude do instead?
+
+❯ lets change it, create collection that contains all endpoints for both        
+  services (server/folder) and separate folder for bug reproduction             
+
+● Write(tmp\artosoft-exercise.postman_collection.json)
+  ⎿  Wrote 403 lines to tmp\artosoft-exercise.postman_collection.json
+      1 {
+      2   "info": {
+      3     "name": "artosoft-exercise",
+      4     "description": "All endpoints of the orders and production se
+        rvices from SPEC.md, plus step-by-step reproduction of the bugs f
+        ound by tests T2 and T3.\n\nUses the QA-TEST seed data (customer 
+        and products from tests/support/seed.ts), so run `npm test` once 
+        on a fresh database before using it.\n\nRun the requests in a fol
+        der from top to bottom. `Create order` saves `orderId` into the c
+        ollection variables, and the following requests use it.",
+     … +399 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I created tmp/artosoft-exercise.postman_collection.json. To use it, choose
+  Import in Postman and pick the file. The JSON is valid, but I haven't run the
+  collection in Postman itself.
+
+  Structure:
+  - Orders service: create, get, confirm and cancel an order
+  - Production service: get production orders, and send an event with a new
+    requestId each time
+  - Bug reproduction:
+    - Bug 1, cancel leaves production orders planned: 5 steps, create → confirm
+      → planned → cancel → still planned
+    - Bug 2, repeated message creates extra production orders: 5 steps, create →
+      confirm → planned → resend the confirm message 5× in parallel → more than
+      2 rows
+
+  How it works:
+  - Variables: URLs, the secret, and our QA-TEST customer and products are set
+    as collection variables. Create order saves orderId, and the next requests
+    use it.
+  - Pass/fail checks: every bug step has a test script, so the two "(BUG)" steps
+    go red when the bug shows up.
+  - Descriptions: each step says what to expect and, where useful, has a DBeaver
+    query, for example to see result = skipped for the cancel.
+
+  Two manual parts:
+  - Planning takes a few seconds. Resend step 3 until both production orders are
+    planned, and wait before step 5: up to 15 s for Bug 1, about 10 s for
+    Bug 2.
+  - Bug 2 needs the real message_id, which is only in the database. Step 4's
+    description has the DBeaver query, and you paste the value into the
+    messageId variable. Step 4 stops with a clear error if it's empty. It sends
+    the message 5 times at once: the request itself plus 4 copies from its
+    script.
+
+  The file isn't committed.
+
+✻ Brewed for 1m 4s · done 0:42
+
+※ recap: We're building flow tests from SPEC.md, and they found two real bugs; I just created a Postman collection in tmp so you can reproduce them yourself. Next, import it into Postman and run the two bug folders. (turn off recaps in /config)
+
+❯ i confirmed first bug, second has problems with 4. Resend the confirm message 
+  5x in parallel. it contains only one item in the body, isnt that wrong?       
+
+● No, one item is correct. In this endpoint items isn't the order lines: it's
+  the list of orders the message is about. The spec says items: [{ id }], "where
+  id is an order id". A confirm message names just one order, so it has one
+  item, with your orderId. The order lines (2 here) are read by production from
+  the orders service when it plans.
+
+  That's the same body the dispatcher sends. In our earlier check, the
+  received_message rows for the order had order_ids = {<orderId>}, with one
+  order.
+
+  So the problem in step 4 is probably something else. The most likely causes:
+  1. messageId is empty: the request stops with "Set the collection variable
+     messageId first". You have to paste the value from SELECT message_id FROM 
+     change_event WHERE entity_id = '<orderId>'; (orders_db).
+  2. messageId was saved as a variable of another type, for example an
+     environment or global variable instead of a collection variable. The script
+     only reads the collection variable.
+  3. A wrong value was pasted, for example the change_event row's id instead of
+     its message_id, or the orderId. The request still returns 202, but it's
+     then a different message, and the result won't match the bug.
+
+  What exactly did you see in step 4: an error message, a status code other than
+  202, or 202 but step 5 still showing 2 rows?
+
+✻ Cogitated for 7s · done 0:52
+
+❯ ah, i see. messageId is empty, it points nowhere                              
+
+● Yes, that's expected: the collection can't fill messageId by itself, because
+  Postman can't read the database. You need to set it by hand once per run,
+  after step 2 (Confirm order):
+
+  1. Copy the order id: in Postman, open the collection's Variables tab and copy
+     the current value of orderId.
+  2. Look up the message id: in DBeaver, on orders_db, run:
+  SELECT message_id FROM change_event WHERE entity_id = '<orderId>';
+     It returns one row. Copy its message_id.
+  3. Paste it: back in the Variables tab, paste it into messageId as the Current
+     value and save with Ctrl+S.
+  4. Continue: run step 4. All 5 copies should return 202, and step 5 (after
+     about 10 s) should show more than 2 production orders.
+
+  Step 1 (Create order) clears messageId on every new run, so an old value can't
+  be reused by mistake.
+
+  If the manual lookup is too clumsy, I could change step 4 to send a message
+  with a new requestId first, save it, and then repeat that same requestId 5
+  times in parallel. That avoids the database completely. But I haven't checked
+  that this variant shows the bug in the same way, since you stopped that check
+  earlier. I'd only switch to it after confirming it.
+
+✻ Cooked for 6s · done 0:54
+
+※ recap: We're confirming the two bugs found by the flow tests with the Postman collection in tmp; bug 1 is confirmed. Next, paste the order's message_id from DBeaver into the messageId variable and rerun bug 2's step 4.
+
+❯ ok, second bug confirmed                                                      
+
+● Good, you've now confirmed both bugs yourself in Postman, so the T2 and T3
+  failures are real:
+
+  1. Cancel leaves production orders planned (rule 3)
+  2. A repeated message creates extra production orders (rule 5)
+
+  The Postman collection in tmp/ isn't committed yet. I'd suggest committing it
+  as "Add Postman collection with bug reproduction".
+
+  Should I commit tmp/artosoft-exercise.postman_collection.json to main with
+  that message?
+
+✻ Worked for 2s · done 1:00
+
+❯ yes, prepare the commit message                                               
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Here's the proposed commit message, one sentence as the rule says:
+
+  Add Postman collection with bug reproduction
+
+  It would include only tmp/artosoft-exercise.postman_collection.json, with the
+  usual Co-Authored-By: Claude line at the end.
+
+  Should I commit it to main with this message?
+
+✻ Brewed for 3s · done 1:00
+
+❯ yes                                                                           
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I committed the collection to main as 0e916fe "Add Postman collection with bug
+  reproduction", with the usual harmless line-ending warning. The working tree
+  is clean.
+
+  Nothing is pushed yet, and main is 1 commit ahead of the remote.
+
+  Should I push main to https://github.com/martinbecka/artosoft-exercise.git?
+
+✻ Churned for 4s · done 1:01
+
+❯ run the test suite 4 times and confirm that it runs in paraller with same     
+  output including failed tests                                                 
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● All 4 runs gave the same result, and the tests ran in parallel each time.
+
+  ┌─────┬─────────┬────────┬────────┬───────────┐
+  │ Run │ Workers │ Passed │ Failed │ Wall time │
+  ├─────┼─────────┼────────┼────────┼───────────┤
+  │ 1   │ 4       │ 5      │ T2, T3 │ 17.2 s    │
+  ├─────┼─────────┼────────┼────────┼───────────┤
+  │ 2   │ 4       │ 5      │ T2, T3 │ 19.4 s    │
+  ├─────┼─────────┼────────┼────────┼───────────┤
+  │ 3   │ 4       │ 5      │ T2, T3 │ 17.5 s    │
+  ├─────┼─────────┼────────┼────────┼───────────┤
+  │ 4   │ 4       │ 5      │ T2, T3 │ 18.7 s    │
+  └─────┴─────────┴────────┴────────┴───────────┘
+
+  Evidence that they ran in parallel:
+  - Every run says "Running 7 tests using 4 workers".
+  - The tests' own durations add up to about 35–40 s per run, but each run took
+    only 17–19 s of wall time.
+  - Tests finished in a different order every run. For example, T3 finished
+    second in run 3 but sixth in run 4. They overlap instead of running one
+    after another.
+
+  The output was the same each time: T1, T4, T5, T6 and the example test passed
+  every time, and T2 and T3 failed every time. Nothing flaky showed up.
+
+  I only compared which tests passed and failed, not the full error messages.
+  The durations suggest the same failure points as before: T2 takes about 17 s
+  each time, which fits the 15 s wait for the cancel timing out.
+
+  T2 is the slowest test because of that timeout, so it sets the length of each
+  run.
+
+✻ Crunched for 1m 28s · done 1:04
+
+❯ How did you implement waiting during background work?                         
+● There are no fixed sleeps anywhere. All waiting uses Playwright's expect.poll,
+  which reruns a check every 250 ms until it passes or the timeout runs out.
+  The timeout is 15 s, rule 4's own limit (RULE_4_TIMEOUT in
+  tests/support/queue.ts). A test finishes as soon as the state is right, and
+  fails with a clear message after 15 s.
+
+  There are two kinds of waiting.
+
+  1. Waiting for an expected result
+
+  When a test knows what the end state should look like, it polls the production
+  API until the state matches:
+
+  await expect.poll(async () => planOf(await getProductionOrders(request,
+  order.id)), POLL)
+    .toEqual(expectedPlan(order, 'planned'));
+
+  - expectedPlan builds the result rule 1 expects from the order itself: one
+    line per order item, with the same product and quantity and the given
+    status.
+  - planOf turns the API response into the same shape and sorts it, so the two
+    can be compared exactly.
+  - This also checks the timing: because the poll gives up after 15 s, starting
+    right after the confirm or cancel response, it checks rule 4 at the same
+    time.
+
+  2. Waiting until processing is finished: waitUntilProcessed
+
+  Some checks are about something not happening: nothing planned, nothing
+  changed. Polling for those would pass straight away, before production has
+  even started. So these tests first wait until production has finished with
+  every message about the order. waitUntilProcessed polls a read-only check of
+  both databases and returns either 'done' or a description of what is still
+  missing:
+
+  1. Every queue event of the order is sent (orders_db.change_event). An expired
+     event is reported straight away.
+  2. Production has received each of those messages, plus any requestIds the
+     test sent directly (production_db.received_message).
+  3. Every received message naming the order has processed_at set.
+
+  Only then do tests T2–T6 check that nothing changed or nothing was planned.
+  Checking sent alone isn't enough, because the spec says it only means the
+  message was received, not that planning finished. If it times out, the failure
+  message says what was missing, for example "2 message(s) not processed yet".
+
+  Two details:
+  - Messages sent directly by a test: the test passes their requestIds in,
+    because they have no row in the queue.
+  - Each test only looks at its own data, filtering by its own orderId or
+    requestId, so 4 parallel workers never wait on each other's messages.
+
+✻ Cooked for 9s · done 1:05
+
+❯ current session time?                                                         
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● It's 01:05 local time on 2026-12-17. Counting from the repository clone at
+  22:26, the session has run for about 2 hours 38 minutes.
+
+✻ Sautéed for 3s · done 1:05
