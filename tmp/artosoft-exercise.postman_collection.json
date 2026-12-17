@@ -1,0 +1,403 @@
+{
+  "info": {
+    "name": "artosoft-exercise",
+    "description": "All endpoints of the orders and production services from SPEC.md, plus step-by-step reproduction of the bugs found by tests T2 and T3.\n\nUses the QA-TEST seed data (customer and products from tests/support/seed.ts), so run `npm test` once on a fresh database before using it.\n\nRun the requests in a folder from top to bottom. `Create order` saves `orderId` into the collection variables, and the following requests use it.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "ordersUrl", "value": "http://localhost:3200" },
+    { "key": "productionUrl", "value": "http://localhost:3201" },
+    { "key": "internalSecret", "value": "local-secret" },
+    { "key": "customerId", "value": "f1000000-0000-4000-8000-000000000001", "description": "QA-TEST-KAVARNA" },
+    { "key": "productId1", "value": "f3000000-0000-4000-8000-000000000001", "description": "QA-TEST-CHL-500" },
+    { "key": "productId2", "value": "f3000000-0000-4000-8000-000000000002", "description": "QA-TEST-ROH-43" },
+    { "key": "deliveryDate", "value": "", "description": "Set by Create order: today + 3 days" },
+    { "key": "orderId", "value": "", "description": "Set by Create order" },
+    { "key": "requestId", "value": "", "description": "Set by Send event: a new UUID for each send" },
+    { "key": "messageId", "value": "", "description": "Bug 2 only: paste the order's message_id from orders_db.change_event" }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Delivery date a few days ahead, as YYYY-MM-DD.",
+          "const date = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);",
+          "pm.collectionVariables.set('deliveryDate', date.toISOString().slice(0, 10));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Orders service",
+      "description": "http://localhost:3200",
+      "item": [
+        {
+          "name": "Create order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 and a draft', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  pm.expect(pm.response.json().status).to.eql('draft');",
+                  "});",
+                  "pm.collectionVariables.set('orderId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{ordersUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"deliveryDate\": \"{{deliveryDate}}\",\n  \"items\": [\n    { \"productId\": \"{{productId1}}\", \"quantity\": 2 },\n    { \"productId\": \"{{productId2}}\", \"quantity\": 5 }\n  ]\n}"
+            },
+            "description": "`201` and a new draft. Saves `orderId`."
+          }
+        },
+        {
+          "name": "Get order",
+          "request": {
+            "method": "GET",
+            "url": "{{ordersUrl}}/orders/{{orderId}}",
+            "description": "The order, or `404`."
+          }
+        },
+        {
+          "name": "Confirm order",
+          "request": {
+            "method": "POST",
+            "url": "{{ordersUrl}}/orders/{{orderId}}/confirm",
+            "description": "`200` and the order. `409` if it is not a draft."
+          }
+        },
+        {
+          "name": "Cancel order",
+          "request": {
+            "method": "POST",
+            "url": "{{ordersUrl}}/orders/{{orderId}}/cancel",
+            "description": "`200` and the order. `409` if it is already cancelled."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Production service",
+      "description": "http://localhost:3201",
+      "item": [
+        {
+          "name": "Get production orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{productionUrl}}/production-orders?orderId={{orderId}}",
+              "host": ["{{productionUrl}}"],
+              "path": ["production-orders"],
+              "query": [{ "key": "orderId", "value": "{{orderId}}" }]
+            },
+            "description": "Production orders of one order, status `planned` or `cancelled`."
+          }
+        },
+        {
+          "name": "Send event",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.collectionVariables.set('requestId', pm.variables.replaceIn('{{$guid}}'));"]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('202', () => pm.response.to.have.status(202));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-internal-secret", "value": "{{internalSecret}}" }
+            ],
+            "url": "{{productionUrl}}/internal/events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"{{requestId}}\",\n  \"items\": [{ \"id\": \"{{orderId}}\" }]\n}"
+            },
+            "description": "Sends a message as the dispatcher does, with a new `requestId` each time. `202`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bug reproduction",
+      "item": [
+        {
+          "name": "Bug 1 - cancel leaves production orders planned (R3)",
+          "description": "Found by test T2.\n\n**Expected (R3, R4):** cancelling a confirmed order cancels all its production orders within 15 s.\n\n**Actual:** the production orders stay `planned`. In `production_db.received_message` the cancel message is marked `skipped`.",
+          "item": [
+            {
+              "name": "1. Create order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('201 and a draft', () => pm.response.to.have.status(201));",
+                      "pm.collectionVariables.set('orderId', pm.response.json().id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": "{{ordersUrl}}/orders",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"deliveryDate\": \"{{deliveryDate}}\",\n  \"items\": [\n    { \"productId\": \"{{productId1}}\", \"quantity\": 5 },\n    { \"productId\": \"{{productId2}}\", \"quantity\": 20 }\n  ]\n}"
+                }
+              }
+            },
+            {
+              "name": "2. Confirm order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] }
+                }
+              ],
+              "request": { "method": "POST", "url": "{{ordersUrl}}/orders/{{orderId}}/confirm" }
+            },
+            {
+              "name": "3. Get production orders - expect 2 planned",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rows = pm.response.json();",
+                      "pm.test('2 production orders, all planned', () => {",
+                      "  pm.expect(rows).to.have.length(2);",
+                      "  rows.forEach((r) => pm.expect(r.status).to.eql('planned'));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{productionUrl}}/production-orders?orderId={{orderId}}",
+                  "host": ["{{productionUrl}}"],
+                  "path": ["production-orders"],
+                  "query": [{ "key": "orderId", "value": "{{orderId}}" }]
+                },
+                "description": "Planning takes a few seconds. Send again until both are `planned` before going on."
+              }
+            },
+            {
+              "name": "4. Cancel order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('200 and cancelled', () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  pm.expect(pm.response.json().status).to.eql('cancelled');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": { "method": "POST", "url": "{{ordersUrl}}/orders/{{orderId}}/cancel" }
+            },
+            {
+              "name": "5. Get production orders - expect all cancelled (BUG)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rows = pm.response.json();",
+                      "pm.test('all production orders cancelled', () => {",
+                      "  pm.expect(rows).to.have.length(2);",
+                      "  rows.forEach((r) => pm.expect(r.status).to.eql('cancelled'));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{productionUrl}}/production-orders?orderId={{orderId}}",
+                  "host": ["{{productionUrl}}"],
+                  "path": ["production-orders"],
+                  "query": [{ "key": "orderId", "value": "{{orderId}}" }]
+                },
+                "description": "Rule 4 allows 15 s. Send again after 15 s: the production orders are still `planned`.\n\nCheck in DBeaver (production_db):\n```sql\nSELECT request_id, processed_at, result FROM received_message WHERE '<orderId>' = ANY(order_ids) ORDER BY received_at;\n```\nThe second row (the cancel) has `result = skipped`."
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bug 2 - repeated message creates extra production orders (R5)",
+          "description": "Found by test T3.\n\n**Expected (R5):** messages with the same `requestId` are the same message, and a repeated one must not change anything.\n\n**Actual:** each repeat creates a new set of production orders. In the test, 5 parallel repeats turned 2 production orders into 12.",
+          "item": [
+            {
+              "name": "1. Create order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('201 and a draft', () => pm.response.to.have.status(201));",
+                      "pm.collectionVariables.set('orderId', pm.response.json().id);",
+                      "pm.collectionVariables.set('messageId', '');"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "url": "{{ordersUrl}}/orders",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"deliveryDate\": \"{{deliveryDate}}\",\n  \"items\": [\n    { \"productId\": \"{{productId1}}\", \"quantity\": 40 },\n    { \"productId\": \"{{productId2}}\", \"quantity\": 12 }\n  ]\n}"
+                }
+              }
+            },
+            {
+              "name": "2. Confirm order",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": { "type": "text/javascript", "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] }
+                }
+              ],
+              "request": { "method": "POST", "url": "{{ordersUrl}}/orders/{{orderId}}/confirm" }
+            },
+            {
+              "name": "3. Get production orders - expect 2 planned",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rows = pm.response.json();",
+                      "pm.test('2 production orders, all planned', () => {",
+                      "  pm.expect(rows).to.have.length(2);",
+                      "  rows.forEach((r) => pm.expect(r.status).to.eql('planned'));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{productionUrl}}/production-orders?orderId={{orderId}}",
+                  "host": ["{{productionUrl}}"],
+                  "path": ["production-orders"],
+                  "query": [{ "key": "orderId", "value": "{{orderId}}" }]
+                },
+                "description": "Planning takes a few seconds. Send again until both are `planned` before going on."
+              }
+            },
+            {
+              "name": "4. Resend the confirm message 5x in parallel",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const messageId = pm.collectionVariables.get('messageId');",
+                      "if (!messageId) {",
+                      "  throw new Error('Set the collection variable messageId first: see this request\\'s description.');",
+                      "}",
+                      "// 4 extra copies sent at the same time as this request: 5 deliveries in total.",
+                      "const copy = {",
+                      "  url: pm.collectionVariables.get('productionUrl') + '/internal/events',",
+                      "  method: 'POST',",
+                      "  header: { 'Content-Type': 'application/json', 'x-internal-secret': pm.collectionVariables.get('internalSecret') },",
+                      "  body: { mode: 'raw', raw: JSON.stringify({ requestId: messageId, items: [{ id: pm.collectionVariables.get('orderId') }] }) },",
+                      "};",
+                      "for (let i = 0; i < 4; i++) {",
+                      "  pm.sendRequest(copy, (err, res) => console.log('copy', i + 1, err || res.code));",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": ["pm.test('202', () => pm.response.to.have.status(202));"]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "x-internal-secret", "value": "{{internalSecret}}" }
+                ],
+                "url": "{{productionUrl}}/internal/events",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"requestId\": \"{{messageId}}\",\n  \"items\": [{ \"id\": \"{{orderId}}\" }]\n}"
+                },
+                "description": "Replays the order's real confirm message, as a lost answer would make the dispatcher do.\n\nThe `requestId` of that message is only in the database. Before sending, run in DBeaver (orders_db):\n```sql\nSELECT message_id FROM change_event WHERE entity_id = '<orderId>';\n```\nand paste the value into the collection variable `messageId`.\n\nThe pre-request script sends 4 copies at the same time as this request, so the message arrives 5 times in parallel. The Postman console shows the copies' status codes."
+              }
+            },
+            {
+              "name": "5. Get production orders - expect still 2 (BUG)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rows = pm.response.json();",
+                      "pm.test('still exactly 2 production orders', () => pm.expect(rows).to.have.length(2));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{productionUrl}}/production-orders?orderId={{orderId}}",
+                  "host": ["{{productionUrl}}"],
+                  "path": ["production-orders"],
+                  "query": [{ "key": "orderId", "value": "{{orderId}}" }]
+                },
+                "description": "Processing takes a few seconds: send again after about 10 s. Expected 2 rows; actual is more (up to 12).\n\nCheck in DBeaver (production_db):\n```sql\nSELECT request_id, processed_at, result FROM received_message WHERE request_id = '<messageId>';\n```\nEvery repeat is `processed`, none is `skipped`."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
